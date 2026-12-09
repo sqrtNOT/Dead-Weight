@@ -15,6 +15,7 @@ then serve this folder and open dw-test.html (see tools/playtest/README.md).
 """
 import re
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +27,7 @@ OUT = HERE / "dw-test.html"
 EXPOSE = [
     "update", "newGame", "pickUpgrade", "spawnBoss", "pileAt", "cdAFor", "makeZ", "addCorpse",
     "pushPile", "plowPile", "settlePiles", "scanPiles", "flushPiles", "invalidatePiles",
-    "shockCone", "estPlayerDPS", "golemCount", "releaseAll",
+    "shockCone", "golemCount", "releaseAll",
 ]
 GETTERS = {"G": "G", "state": "state", "pile": "pile", "keys": "[...keys]"}
 PLAIN = ["input", "CLASSES", "UPG"]
@@ -70,8 +71,9 @@ def main():
                 sys.exit("build_test: damage call site changed, update DAMAGE_TAGS: " + old[:60])
             src = src.replace(old, new)
 
-    scripts = "".join('<script src="%s"></script>' % f
-                      for f in ("bot.js", "conductor.js", "dmglog.js", "crater.js"))
+    # cache-busting query so the browser always loads the current playtest scripts
+    scripts = "".join('<script src="%s?v=%d"></script>' % (f, int(time.time()))
+                      for f in ("bot.js", "conductor.js", "bossfight.js", "dmglog.js", "crater.js"))
     src = src.rstrip() + "\n" + scripts + "\n"  # after the game's own script, so __DW exists
     OUT.write_text(src, encoding="utf-8")
     print("wrote", OUT.relative_to(HERE.parent.parent), "exposing:", ", ".join(p.split("(")[0] for p in parts))

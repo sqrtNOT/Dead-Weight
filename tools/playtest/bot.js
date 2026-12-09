@@ -3,23 +3,12 @@
 const D=window.__DW,TAU=Math.PI*2;
 function cellH(x,y){return D.pileAt(x,y);}
 
-function runOne(cls,maxT,onDone){
-  window.__manual=true;
-  D.newGame(cls);
-  if(window.__setup)window.__setup(D.G,cls);
-  const inp=D.input,dt=1/60;
-  const m={cls,t:0,kills:0,level:1,bossKills:0,cause:'timeout',minHp:1e9,
-    contactDmg:0,bulletDmg:0,bossDmg:0,maxZ:0,stepsStuck:0,wadeT:0,perchT:0,
-    pileSamples:0,pileSum:0,maxPileNear:0,drones:0,dronesLost:0,firstBossT:null,bossAliveT:0,
-    levelTimes:[],picks:{}, slowSum:0, slowN:0, castT:0, castDmg:0, beamKills:0, beams:0, blinks:0, dmgTotal:0, lvlAtDeath:0, cdAtDeath:0, hpPicks:0};
-  let lastHp=D.G.p.hp,charging=0,prevDrones=0,lastPos=null,stillT=0;
-  function step(){
-    const G=D.G;if(!G)return;
-    const p=G.p;
-    // level-up: pick a random card
-    if(D.state==='level'){const c=document.querySelectorAll('#luCards .card');const i=(Math.random()*c.length)|0;D.pickUpgrade(i);m.levelTimes.push(+G.t.toFixed(1));}
-    if(D.state!=='play')return;
-    G.cam.x=p.x;G.cam.y=p.y;
+// The bot's input for one frame: kite the threat field, aim at the nearest enemy (or a boss within 550 px),
+// and use the pilot's abilities. `m` collects a few counters. Also used by the RL environment as a baseline.
+function makeBrain(cls,m){
+  let charging=0;
+  return function think(dt){
+    const G=D.G,p=G.p,inp=D.input;
     // threat field
     let fx=0,fy=0,near=0,close=0,best=null,bd=1e9;
     for(const z of G.zombies){const dx=p.x-z.x,dy=p.y-z.y,d=Math.hypot(dx,dy)||1;
@@ -69,6 +58,29 @@ function runOne(cls,maxT,onDone){
       if(p.cdA<=0&&near>6&&tg){inp.pA=true;}
       if(p.cdB<=0&&close>5)inp.pB=true;
     }
+  };
+}
+window.__makeBrain=makeBrain;
+
+function runOne(cls,maxT,onDone){
+  window.__manual=true;
+  D.newGame(cls);
+  if(window.__setup)window.__setup(D.G,cls);
+  const inp=D.input,dt=1/60;
+  const m={cls,t:0,kills:0,level:1,bossKills:0,cause:'timeout',minHp:1e9,
+    contactDmg:0,bulletDmg:0,bossDmg:0,maxZ:0,stepsStuck:0,wadeT:0,perchT:0,
+    pileSamples:0,pileSum:0,maxPileNear:0,drones:0,dronesLost:0,firstBossT:null,bossAliveT:0,
+    levelTimes:[],picks:{}, slowSum:0, slowN:0, castT:0, castDmg:0, beamKills:0, beams:0, blinks:0, dmgTotal:0, lvlAtDeath:0, cdAtDeath:0, hpPicks:0};
+  const think=makeBrain(cls,m);
+  let lastHp=D.G.p.hp,prevDrones=0,lastPos=null,stillT=0;
+  function step(){
+    const G=D.G;if(!G)return;
+    const p=G.p;
+    // level-up: pick a random card
+    if(D.state==='level'){const c=document.querySelectorAll('#luCards .card');const i=(Math.random()*c.length)|0;D.pickUpgrade(i);m.levelTimes.push(+G.t.toFixed(1));}
+    if(D.state!=='play')return;
+    G.cam.x=p.x;G.cam.y=p.y;
+    think(dt);
     const casting=!!(p.charging||G.beam),k0=G.kills,hp0=p.hp;
     D.update(dt);
     if(window.__stepHook)window.__stepHook(D.G);
@@ -95,6 +107,7 @@ function runOne(cls,maxT,onDone){
     while(performance.now()-t0<40){
       step();
       if(window.__stopOnBossKill&&D.G.bossKills>0){m.cause='won';finish();return;}
+      if(window.__stopWhen&&window.__stopWhen(D.G)){m.cause='won';finish();return;}
       if(D.state==='over'||D.G.t>=maxT){finish();return;}
     }
     setTimeout(chunk,0);
@@ -104,6 +117,7 @@ function runOne(cls,maxT,onDone){
     delete m.pileSum;delete m.pileSamples;delete m.slowSum;delete m.slowN;
     m.t=+m.t.toFixed(1);m.contactDmg=Math.round(m.contactDmg);m.bulletDmg=Math.round(m.bulletDmg);m.minHp=+m.minHp.toFixed(2);m.wadeT=+m.wadeT.toFixed(1);m.perchT=+m.perchT.toFixed(1);m.bossAliveT=+m.bossAliveT.toFixed(1);
     m.picks=Object.assign({},D.G.picks);
+    if(window.__resultHook)window.__resultHook(m,D.G);
     onDone(m);
   }
   chunk();

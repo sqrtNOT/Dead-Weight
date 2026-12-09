@@ -6,3 +6,10 @@ tools/playtest/dw-test.html
 *.swp
 *~
 __pycache__/
+
+# reinforcement learning: local environment and training output
+.venv/
+runs/
+
+# Claude Code local config and worktrees
+.claude/

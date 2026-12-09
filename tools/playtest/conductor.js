@@ -15,7 +15,7 @@ window.__conductorSetup=function(level){
     for(let c=0;c<60;c++){const cx=100+Math.random()*1800,cy=100+Math.random()*1800,n=40+Math.random()*120;
       for(let k=0;k<n;k++)D.pile[(((cy+(Math.random()-.5)*160)/20)|0)*100+(((cx+(Math.random()-.5)*160)/20)|0)]+=1;}
     // 4:00 conditions; Conductor arrives as the second boss after 3s to let the horde fill in
-    G.t=237;G.bossIdx=1;G.nextBoss=240;G.nextHorde=265;
+    G.t=237;G.bossIdx=1;G.nextBoss=240;G.nextWave=260;
   };
 };
 window.__runConductor=function(classes,levels,trials){

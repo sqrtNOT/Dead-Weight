@@ -38,8 +38,30 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .bar>i{display:block;height:100%;width:0;}
 #hpFill{background:var(--rust);}
 #xpFill{background:var(--gold);}
+/* Card art */
+.ico{display:block;width:100%;height:100%;overflow:visible;}
+.ico *{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.ico .a{stroke:var(--c,var(--gold));}
+.ico .b{stroke:var(--bone);}
+.ico .r{stroke:var(--rust);}
+.ico .dk{stroke:var(--night);}
+.ico .af{fill:var(--c,var(--gold));}
+.ico .bf{fill:var(--bone);}
+.ico .rf{fill:var(--rust);}
+.ico .dkf{fill:var(--night);}
+.ico .t{stroke-width:1.5;}
+.ico .w{stroke-width:4;}
+.ico .xw{stroke-width:7;}
+.ico .ds{stroke-dasharray:3 3.5;}
+.ico .o5{opacity:.45;}
+.card.lu{grid-template-columns:64px 1fr;column-gap:12px;row-gap:8px;}
+.card.lu .art{grid-row:span 2;width:64px;height:64px;padding:7px;box-sizing:border-box;border:1px solid var(--line);border-radius:4px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c,var(--gold)) 20%,transparent),transparent 70%),#14151b;}
+.card.lu .num{align-self:end;}
+.card.lu .nm{align-self:start;line-height:1.1;}
+.card.lu p{grid-column:1/-1;}
 .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ash);font-variant-numeric:tabular-nums;letter-spacing:.04em;}
 #clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+#nextWave{font-size:11px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-top:2px;font-variant-numeric:tabular-nums;}
 #kills{font-size:12px;color:var(--ash);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;}
 #bossWrap{width:100%;}
 #bossName{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d9b3ff;}
@@ -48,10 +70,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .chip{display:flex;align-items:center;gap:8px;background:rgba(18,19,24,.72);border:1px solid var(--line);border-radius:3px;padding:5px 9px 5px 5px;font-size:12px;letter-spacing:.04em;position:relative;overflow:hidden;}
 .chip kbd{font-family:var(--display);font-size:11px;background:rgba(255,255,255,.1);border-radius:2px;padding:2px 6px;min-width:20px;text-align:center;}
 .chip .cd{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);}
-.legend{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-bottom:6px;color:var(--bone);font-variant-numeric:tabular-nums;}
-.legend span:first-child{color:var(--ash);margin-right:2px;}
-.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-left:6px;}
-#legendLine{margin-left:10px;}
 #status{font-size:13px;font-weight:600;letter-spacing:.05em;text-shadow:0 1px 2px #000;}
 #banner{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(22px,4vw,40px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;transition:opacity .25s;}
 #banner small{display:block;font-family:var(--body);font-size:14px;letter-spacing:.04em;text-transform:none;font-weight:500;color:var(--ash);margin-top:6px;}
@@ -72,6 +90,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .card p b{color:var(--bone);font-weight:600;}
 .card .k{font-size:12px;line-height:1.6;color:var(--bone);}
 .card .k kbd{font-family:var(--display);font-size:10px;background:rgba(255,255,255,.1);border-radius:2px;padding:1px 5px;margin-right:4px;}
+.card.evo{box-shadow:0 0 0 1px var(--c),0 0 22px color-mix(in srgb,var(--c) 45%,transparent);}
+.card.evo .nm{color:var(--c);}
 .card .num{font-family:var(--display);font-size:11px;color:var(--ash);letter-spacing:.1em;}
 .mode{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ash);}
 .mode label{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:11px;}
@@ -108,7 +128,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
     <div class="row"><span id="hpTxt">HP</span><span id="lvTxt">LV 1</span></div>
     <div class="bar"><i id="xpFill"></i></div>
   </div>
-  <div class="hud-tc"><div id="clock">0:00</div><div id="kills">0 kills</div></div>
+  <div class="hud-tc"><div id="clock">0:00</div><div id="kills">0 kills</div><div id="nextWave"></div></div>
   <div class="hud-tr"><div id="bossWrap" hidden><div id="bossName"></div><div class="bar"><i id="bossFill"></i></div></div></div>
   <div class="hud-bl">
     <div id="status"></div>
@@ -117,7 +137,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
       <div class="chip"><kbd id="kB">SHIFT</kbd><span id="nB"></span><i class="cd" id="cdB"></i></div>
     </div>
   </div>
-  <div class="hud-br"><div class="legend"><span>Pile height</span><i style="background:#f2c14e"></i>3–4<i style="background:#ff8a3c"></i>5–7<i style="background:#e64632"></i>8–14<i style="background:#aa286e"></i>15+<span id="legendLine"></span></div>WASD / arrows move · shots fire at your cursor<br>No mouse = auto-aim · <b>1</b> Juggernaut · <b>2</b> Grave Conductor · <b>3</b> Stampede · <b>P</b> pause</div>
+  <div class="hud-br">WASD / arrows move · shots fire at your cursor<br>No mouse = auto-aim · <b>1</b> Juggernaut · <b>2</b> Grave Conductor · <b>3</b> Stampede · <b>4</b> The Wake · <b>P</b> pause</div>
   <div id="banner"></div>
 </div>
 
@@ -132,7 +152,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
     </div>
     <div class="cards" id="classCards"></div>
     <div class="foot">
-      <span><kbd>WASD</kbd> move</span><span>Shots and abilities fire at your cursor</span><span><kbd>SPACE</kbd> / left click: ability A</span><span><kbd>SHIFT</kbd> / right click: ability B</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> summon a boss early (3 = stampede)</span><span>A boss every 2 minutes; Juggernaut stampedes from 6:00</span>
+      <span><kbd>WASD</kbd> move</span><span>Shots and abilities fire at your cursor</span><span><kbd>SPACE</kbd> / left click: ability A</span><span><kbd>SHIFT</kbd> / right click: ability B</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> summon a boss early (3 = stampede, 4 = The Wake)</span><span>A boss every 2 minutes; Juggernaut stampedes from 6:00; the final boss at 10:00</span>
     </div>
   </div>
 </div>
@@ -182,7 +202,8 @@ const pile=new Float32Array(GW*GH);
 let pileDirty=true,lastPileDraw=0;
 const groundCv=document.createElement('canvas');groundCv.width=W;groundCv.height=H;
 const gctx=groundCv.getContext('2d');
-const pileCv=document.createElement('canvas');pileCv.width=W;pileCv.height=H;
+// PILE_PAD: room above the north wall for the mounds that rise against it (liftPx tops out at 91 px)
+const PILE_PAD=100,pileCv=document.createElement('canvas');pileCv.width=W;pileCv.height=H+PILE_PAD;
 const pctx=pileCv.getContext('2d');
 
 function ci(x,y){let cx=(x/CELL)|0,cy=(y/CELL)|0;if(cx<0)cx=0;else if(cx>=GW)cx=GW-1;if(cy<0)cy=0;else if(cy>=GH)cy=GH-1;return cy*GW+cx;}
@@ -204,12 +225,12 @@ function addCorpse(x,y,amt){
 // Juggernaut slam at the end of every charge: a shockwave that hurts and shoves the player, flings zombies
 // and throws bodies outward (bigger when enraged).
 function jugSlam(b){
-  const R=b.enraged?170:130,p=G.p;
+  const R=b.enraged?190:150,p=G.p;
   ring(b.x,b.y,R,'#d4553a',.45);G.shake=Math.max(G.shake,12);particle(b.x,b.y,30,'#7d6a52',260,.6,3);
   pushPile(b.x,b.y,R*.7,6);
   near(b.x,b.y,R+20,z=>{const dx=z.x-b.x,dy=z.y-b.y,d=Math.hypot(dx,dy)||1;if(d<R){z.x=clamp(z.x+dx/d*50,z.r,W-z.r);z.y=clamp(z.y+dy/d*50,z.r,H-z.r);z.stun=Math.max(z.stun,.6);}});
   const dx=p.x-b.x,dy=p.y-b.y,d=Math.hypot(dx,dy)||1;
-  if(d<R&&p.inv<=0&&p.dash<=0&&p.leap<=0){damageP(b.enraged?30:20);p.x=clamp(p.x+dx/d*60,p.r,W-p.r);p.y=clamp(p.y+dy/d*60,p.r,H-p.r);}
+  if(d<R&&p.inv<=0&&p.dash<=0&&p.leap<=0){damageP(b.enraged?45:30,'Juggernaut slam');p.x=clamp(p.x+dx/d*60,p.r,W-p.r);p.y=clamp(p.y+dy/d*60,p.r,H-p.r);}
 }
 // Plow: every body within hw of (x,y) is thrown sideways off the line of travel to just beyond hw,
 // keeping its position along the line, so a charge leaves a clean channel walled by bodies.
@@ -303,86 +324,79 @@ function scorch(x,y,r){gctx.fillStyle='rgba(0,0,0,.22)';gctx.beginPath();gctx.ar
 
 const CB=[['#3c4734','#53614a','#6c7c5c'],['#4a3e36','#62554a','#7d6e5f'],['#38433f','#4e5d58','#687a74'],['#433944','#5b4e5a','#766a75']];
 const CH=['#6c7a52','#879266','#a5af7d'];
-// Height bands line up with the class thresholds: 3 = mecha blocked / ninja perch, 5 = witch & scientist blocked
-const BANDS=[null,'rgba(242,193,78,.34)','rgba(255,138,60,.42)','rgba(230,70,50,.52)','rgba(170,40,110,.58)'];
-const BAND_TXT=[null,'#ffe08a','#ffb27a','#ff9a85','#ff9ad5'];
+// Piles are drawn as a heightfield seen from above and a little to the south: every cell corner is raised by the
+// pile height around it, so a mound has a lit top and darker faces toward you, and bodies lie on its surface.
 // screen lift of a pile's top: full scale to 10 bodies, then compressed so towers stay on screen
 const liftPx=h=>h<=10?h*3.1:31+Math.min(60,(h-10)*1.4);
-const bandOf=h=>h<3?0:h<5?1:h<8?2:h<15?3:4;
+// the pile surface: one rotting-flesh tone that drifts slowly across the arena, and the light it is lit by
+const FLESH_LO=[52,54,44],FLESH_HI=[132,128,100],LIGHT=[-.45,-.6,.66];
+function fleshTint(cx,cy){const v=((hash(cx>>2,cy>>2,4)&255)/255-.5)*.16;return[1+v,1-v*.4,1-v];}
 // The corpse layer is cached on pileCv and redrawn in 10×10-cell chunks. Each frame:
-//  scanPiles()  compares every cell's *visible* state (body count, band, outline, label) to last time and
-//               queues only the chunks whose look actually changed (decay ticks that change nothing stay free);
+//  scanPiles()  compares every cell's quantised height to last time and queues only the chunks whose look changed;
 //  flushPiles() redraws queued chunks within a small per-frame time budget, so big changes spread out
 //               over a few frames instead of stalling one.
-const PCH=10,PCW=GW/PCH,PCHN=PCW*PCW,MAXBODIES=7;
+const PCH=10,PCW=GW/PCH,PCHN=PCW*PCW,MAXBODIES=3,LIFT_ROWS=6;
 const cellKey=new Uint16Array(GW*GH),chunkQueued=new Uint8Array(PCHN);let chunkQ=[];
-const pileTh=()=>G&&G.cls==='ninja'?99:(G?G.p.blockH:99);
-function visKey(h,th){if(h<0.2)return 0;const n=Math.min(MAXBODIES,Math.ceil(h-.15));return 1+n+9*bandOf(h)+45*(h>=th?1:0)+90*Math.min(700,Math.round(h));}
+function visKey(h){return h<0.2?0:1+Math.min(60000,Math.round(h*3));}
+// a cell changes its own quads, its neighbours' shared corners, and whatever its raised top covers to the north
 function queueAround(cx,cy){
-  const x0=Math.max(0,((cx-2)/PCH)|0),x1=Math.min(PCW-1,((cx+2)/PCH)|0),y0=Math.max(0,((cy-2)/PCH)|0),y1=Math.min(PCW-1,((cy+2)/PCH)|0);
+  const x0=Math.max(0,((cx-3)/PCH)|0),x1=Math.min(PCW-1,((cx+3)/PCH)|0),y0=Math.max(0,((cy-LIFT_ROWS)/PCH)|0),y1=Math.min(PCW-1,((cy+3)/PCH)|0);
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const j=y*PCW+x;if(!chunkQueued[j]){chunkQueued[j]=1;chunkQ.push(j);}}
 }
 function invalidatePiles(){cellKey.fill(0xFFFF);pileDirty=true;}
 function scanPiles(){
-  const th=pileTh();
-  for(let cy=0;cy<GH;cy++)for(let cx=0;cx<GW;cx++){const i=cy*GW+cx,k=visKey(pile[i],th);if(k!==cellKey[i]){cellKey[i]=k;queueAround(cx,cy);}}
+  for(let cy=0;cy<GH;cy++)for(let cx=0;cx<GW;cx++){const i=cy*GW+cx,k=visKey(pile[i]);if(k!==cellKey[i]){cellKey[i]=k;queueAround(cx,cy);}}
   pileDirty=false;
 }
 function flushPiles(budget){const t0=performance.now();while(chunkQ.length&&performance.now()-t0<budget){const j=chunkQ.shift();chunkQueued[j]=0;drawChunk(j);}}
 function drawChunk(j){
-  const S=PCH*CELL,ccx=j%PCW,ccy=(j/PCW)|0,X=ccx*S,Y=ccy*S;
-  pctx.save();pctx.beginPath();pctx.rect(X,Y,S,S);pctx.clip();pctx.clearRect(X,Y,S,S);
-  drawPileRegion(Math.max(0,ccx*PCH-2),Math.min(GW-1,ccx*PCH+PCH+1),Math.max(0,ccy*PCH-2),Math.min(GH-1,ccy*PCH+PCH+1));
+  const S=PCH*CELL,ccx=j%PCW,ccy=(j/PCW)|0,X=ccx*S,Y=ccy*S,top=ccy?Y:-PILE_PAD;
+  pctx.save();pctx.translate(0,PILE_PAD);pctx.beginPath();pctx.rect(X,top,S,Y+S-top);pctx.clip();pctx.clearRect(X,top,S,Y+S-top);
+  drawPileRegion(Math.max(0,ccx*PCH-3),Math.min(GW-1,ccx*PCH+PCH+2),Math.max(0,ccy*PCH-3),Math.min(GH-1,ccy*PCH+PCH+LIFT_ROWS));
   pctx.restore();
 }
+// pile height at grid corner (gx,gy): a 1-3-3-1 weighted mean of the 4×4 cells around it, so mounds round off
+// and taper into the ground (outside the arena counts as bare)
+const CW4=[1,3,3,1];
+function cornerH(gx,gy){let s=0;for(let dy=-2;dy<=1;dy++)for(let dx=-2;dx<=1;dx++){const x=gx+dx,y=gy+dy;if(x>=0&&y>=0&&x<GW&&y<GH)s+=pile[y*GW+x]*CW4[dx+2]*CW4[dy+2];}return s/64;}
 function drawPileRegion(c0,c1,r0,r1){
-  const ninja=G&&G.cls==='ninja',th=pileTh();
-  // pass 1: height-band ground tint and shadows
-  for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){
-    const h=pile[cy*GW+cx];if(h<0.2)continue;const b=bandOf(h);
-    if(b){pctx.fillStyle=BANDS[b];pctx.fillRect(cx*CELL,cy*CELL,CELL,CELL);}
-    if(h>=2){pctx.fillStyle='rgba(0,0,0,.28)';pctx.beginPath();pctx.ellipse(cx*CELL+CELL/2,cy*CELL+CELL/2+4,CELL*.8,CELL*.55,0,0,TAU);pctx.fill();}
-  }
-  // pass 2: bodies (up to 7 drawn per cell, stacked higher so tall piles still read tall)
-  for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){
-    const h=pile[cy*GW+cx];if(h<0.2)continue;
-    const bx=cx*CELL+CELL/2,by=cy*CELL+CELL/2;
-    const n=Math.min(MAXBODIES,Math.ceil(h-0.15)),lift=liftPx(h)/Math.max(1,n);
-    for(let k=0;k<n;k++){
-      const r=hash(cx,cy,k);
-      const ox=((r&255)/255-.5)*CELL*.9,oy=(((r>>8)&255)/255-.5)*CELL*.7-k*lift;
-      const a=((r>>16)&255)/255*TAU,sh=k<2?0:k<4?1:2,col=CB[(r>>24)&3][sh];
-      const x=bx+ox,y=by+oy;
-      if(k===0){pctx.fillStyle='rgba(0,0,0,.35)';pctx.beginPath();pctx.ellipse(x+1,y+2,11,5.5,a,0,TAU);pctx.fill();}
-      pctx.fillStyle=col;pctx.beginPath();pctx.ellipse(x,y,11,5.5,a,0,TAU);pctx.fill();
-      pctx.fillStyle=CH[sh];pctx.beginPath();pctx.arc(x+Math.cos(a)*11,y+Math.sin(a)*11,4.2,0,TAU);pctx.fill();
-      if((r>>20)&1){pctx.fillStyle='rgba(140,30,30,.7)';pctx.beginPath();pctx.arc(x-Math.cos(a)*2,y-Math.sin(a)*2,1.8,0,TAU);pctx.fill();}
+  // corner lifts for the region, one row and column wider than its cells
+  const cw=c1-c0+2,L=new Float32Array(cw*(r1-r0+2));
+  for(let gy=r0;gy<=r1+1;gy++)for(let gx=c0;gx<=c1+1;gx++)L[(gy-r0)*cw+gx-c0]=liftPx(cornerH(gx,gy));
+  // ground shadow cast toward the south-east by every raised cell
+  pctx.fillStyle='rgba(0,0,0,.16)';
+  for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){const l=L[(cy-r0)*cw+cx-c0];if(l<4)continue;pctx.fillRect(cx*CELL+l*.35,cy*CELL+CELL*.4,CELL,CELL*.6+l*.25);}
+  // back to front: each row of the surface can cover the rows behind (north of) it
+  for(let cy=r0;cy<=r1;cy++){
+    for(let cx=c0;cx<=c1;cx++){
+      const k=(cy-r0)*cw+cx-c0,nw=L[k],ne=L[k+1],sw=L[k+cw],se=L[k+cw+1];
+      if(Math.max(nw,ne,sw,se)<2.5)continue;
+      const x=cx*CELL,y=cy*CELL;
+      // Lambert light from the north-west and above; faces turned toward you (dropping to the south) fall into shade,
+      // and the foot of a mound darkens so the tall ones stand out
+      const gx=(ne+se-nw-sw)/(2*CELL),gy=(sw+se-nw-ne)/(2*CELL),lam=(-LIGHT[0]*gx-LIGHT[1]*gy+LIGHT[2])/Math.hypot(gx,gy,1);
+      // colour climbs from dark at the foot to pale flesh at the top; low edges fade into the ground
+      const top=(nw+ne+sw+se)/4,u=Math.min(1,top/50),sh=.18+1.05*Math.max(0,lam),t=fleshTint(cx,cy),ch=i=>Math.min(255,(FLESH_LO[i]+(FLESH_HI[i]-FLESH_LO[i])*u)*t[i]*sh)|0;
+      pctx.globalAlpha=Math.min(1,Math.max(nw,ne,sw,se)/9);pctx.fillStyle=pctx.strokeStyle=`rgb(${ch(0)},${ch(1)},${ch(2)})`;pctx.lineWidth=.8;
+      pctx.beginPath();pctx.moveTo(x,y-nw);pctx.lineTo(x+CELL,y-ne);pctx.lineTo(x+CELL,y+CELL-se);pctx.lineTo(x,y+CELL-sw);pctx.closePath();pctx.fill();pctx.stroke();pctx.globalAlpha=1;
+    }
+    // bodies on this row's surface: a few per cell, so you can still see what the mound is made of
+    for(let cx=c0;cx<=c1;cx++){
+      const h=pile[cy*GW+cx];if(h<0.2)continue;
+      const k=(cy-r0)*cw+cx-c0,lift=(L[k]+L[k+1]+L[k+cw]+L[k+cw+1])/4;
+      const tilt=(L[k+cw]+L[k+cw+1]-L[k]-L[k+1])/(2*CELL),n=lift<2.5?Math.min(MAXBODIES,Math.ceil(h-0.15)):tilt<-.6?0:h<4?2:1;
+      for(let q=0;q<n;q++){
+        const r=hash(cx,cy,q);
+        const x=cx*CELL+CELL/2+((r&255)/255-.5)*CELL*.9,y=cy*CELL+CELL/2+(((r>>8)&255)/255-.5)*CELL*.7-lift-q*1.5;
+        const a=((r>>16)&255)/255*TAU,shd=q===0?0:q===1?1:2,col=CB[(r>>24)&3][shd];
+        const z=lift<2.5?1:.75;
+        pctx.fillStyle='rgba(0,0,0,.3)';pctx.beginPath();pctx.ellipse(x+1,y+2,11*z,5.5*z,a,0,TAU);pctx.fill();
+        pctx.fillStyle=col;pctx.beginPath();pctx.ellipse(x,y,11*z,5.5*z,a,0,TAU);pctx.fill();
+        pctx.fillStyle=CH[shd];pctx.beginPath();pctx.arc(x+Math.cos(a)*11*z,y+Math.sin(a)*11*z,4.2*z,0,TAU);pctx.fill();
+        if((r>>20)&1){pctx.fillStyle='rgba(140,30,30,.7)';pctx.beginPath();pctx.arc(x-Math.cos(a)*2,y-Math.sin(a)*2,1.8,0,TAU);pctx.fill();}
+      }
     }
   }
-  // pass 3: outline where piles cross YOUR threshold (red = slow going, teal = ninja perch)
-  if(th<50){
-    pctx.strokeStyle=ninja?'rgba(67,214,197,.9)':'rgba(255,110,80,.9)';pctx.lineWidth=2;pctx.beginPath();
-    for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){
-      const i=cy*GW+cx;if(pile[i]<th)continue;const x=cx*CELL,y=cy*CELL;
-      if(cy===0||pile[i-GW]<th){pctx.moveTo(x,y);pctx.lineTo(x+CELL,y);}
-      if(cy===GH-1||pile[i+GW]<th){pctx.moveTo(x,y+CELL);pctx.lineTo(x+CELL,y+CELL);}
-      if(cx===0||pile[i-1]<th){pctx.moveTo(x,y);pctx.lineTo(x,y+CELL);}
-      if(cx===GW-1||pile[i+1]<th){pctx.moveTo(x+CELL,y);pctx.lineTo(x+CELL,y+CELL);}
-    }
-    pctx.stroke();
-  }
-  // pass 4: height number on each pile's peak (a cell no taller neighbour within 2 cells beats)
-  const labels=[];
-  pctx.font='700 12px "Chakra Petch", sans-serif';pctx.textAlign='center';pctx.lineWidth=3;pctx.strokeStyle='rgba(0,0,0,.85)';
-  for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){
-    const h=pile[cy*GW+cx];if(h<3)continue;let peak=true;
-    for(let dy=-2;dy<=2&&peak;dy++)for(let dx=-2;dx<=2;dx++){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=GW||ny>=GH)continue;const o=pile[ny*GW+nx];if(o>h||(o===h&&(dy<0||(dy===0&&dx<0)))){peak=false;break;}}
-    if(!peak)continue;
-    const x=cx*CELL+CELL/2,y=cy*CELL+CELL/2-liftPx(h)-10;
-    if(labels.some(l=>Math.abs(l[0]-x)<45&&Math.abs(l[1]-y)<45))continue;labels.push([x,y]);
-    const t=String(Math.round(h));pctx.fillStyle=BAND_TXT[bandOf(h)];pctx.strokeText(t,x,y);pctx.fillText(t,x,y);
-  }
-  pctx.textAlign='left';
 }
 
 /* ---------- Classes ---------- */
@@ -403,41 +417,54 @@ const CLASSES={
     pile:'<b>Wants high ground.</b> Never slowed by corpses. Shots deal bonus damage to anything standing lower than him, and height adds range. Shadow leap lands like a missile, heaping bodies into a ring of fresh perches.',
     curve:'Juggernaut plows perches flat · hard vs Conductor'},
   eng:{name:'Dr. Hoshino',title:'Field scientist',color:'#a8d84e',accent:'#f4f7e8',hp:140,speed:200,r:12,blockH:5,slow:.24,climb:.35,drag:'heavy',
-    fire:{rate:.18,dmg:11,speed:1050,range:400,count:1,spread:0,pierce:0,size:3,color:'#e6ff9e'},
+    fire:null, // no gun of his own: the drones are his base attack
     A:'Drone strike',B:'Overclock',cdA:6,cdB:12,
-    pile:'<b>Drones fly over everything.</b> Starts with two combat drones that orbit and shoot whatever is nearest your cursor, defending you when nothing there is in range. Level-ups add more. Drone strike has every drone fire a missile at your cursor; Overclock makes it fire much faster.',
+    pile:'<b>Drones fly over everything.</b> No gun of his own: two combat drones orbit him and fire at your cursor, and they take every damage, fire-rate and projectile upgrade. Drone bay adds more. Drone strike has every drone fire a missile at your cursor; Overclock makes them fire much faster.',
     curve:'Slow start · strongest late'}
 };
 const ORDER=['mecha','witch','ninja','eng'];
 
 /* ---------- Upgrades ---------- */
+// Levels are few (about 15 in a ten-minute run), so every card is a big step. Pilot skills run to 6/6, and the
+// sixth level evolves the skill: `evo` names the new behaviour, switched on through G.evo[key].
 const UPG={
-  dmg:{n:'Hollow points',d:'+20% damage',max:6,f:s=>s.dmg*=1.2},
-  rate:{n:'Hair trigger',d:'+15% fire rate',max:6,f:s=>s.rate*=1.15},
+  dmg:{n:'Hollow points',d:'+50% damage',max:4,f:s=>s.dmg*=1.5},
+  rate:{n:'Hair trigger',d:'+35% fire rate',max:4,f:s=>s.rate*=1.35},
   proj:{n:'Extra barrel',d:'+1 projectile',max:3,f:s=>s.proj++},
-  speed:{n:'Light boots',d:'+10% move speed',max:4,f:s=>s.speedMul*=1.1},
-  hp:{n:'Thick skin',d:'+25 max HP and heal 25',max:6,f:(s,p)=>{p.maxHp+=25;p.hp=Math.min(p.maxHp,p.hp+25);}},
-  magnet:{n:'Scavenger',d:'+50% pickup range',max:3,f:s=>s.pickup*=1.5},
-  regen:{n:'Field dressing',d:'+1 HP per second',max:4,f:s=>s.regen+=1},
-  cd:{n:'Quick hands',d:'-12% ability cooldowns',max:4,f:s=>s.cdMul*=.88},
-  treads:{n:'Mud treads',d:'-25% slowdown on and up piles',max:3,f:(s,p)=>{p.slow*=.75;p.climbK*=.75;}},
+  speed:{n:'Light boots',d:'+20% move speed',max:3,f:s=>s.speedMul*=1.2},
+  hp:{n:'Thick skin',d:'+60 max HP and heal 60',max:4,f:(s,p)=>{p.maxHp+=60;p.hp=Math.min(p.maxHp,p.hp+60);}},
+  magnet:{n:'Scavenger',d:'+60% base pickup range',max:2,f:s=>s.pickup+=90},
+  regen:{n:'Field dressing',d:'+2.5 HP per second',max:3,f:s=>s.regen+=2.5},
+  cd:{n:'Quick hands',d:'-25% ability cooldowns',max:3,f:s=>s.cdMul*=.75},
+  treads:{n:'Mud treads',d:'-40% slowdown on and up piles',max:2,f:(s,p)=>{p.slow*=.6;p.climbK*=.6;}},
   medkit:{n:'Field medkit',d:'Heal 50% of max HP',max:Infinity,rep:true,f:(s,p)=>{p.hp=Math.min(p.maxHp,p.hp+p.maxHp*.5);}},
-  grit:{n:'Grit',d:'+6% damage and +4% fire rate',max:Infinity,rep:true,f:s=>{s.dmg*=1.06;s.rate*=1.04;}},
-  hardened:{n:'Hardened',d:'+10 max HP',max:Infinity,rep:true,f:(s,p)=>{p.maxHp+=10;p.hp+=10;}},
-  missiles:{n:'Wide bore',d:'Shockwave cone 20% wider',max:3,cls:'mecha',f:s=>s.coneW*=1.2},
-  blast:{n:'Thermobaric',d:'Shockwave reaches 25% farther',max:3,cls:'mecha',f:s=>s.blast*=1.25},
-  legs:{n:'Climber legs',d:'Climb piles 30% faster and bog down less on top',max:3,cls:'mecha',f:(s,p)=>{p.climbK*=.7;p.slow*=.85;p.blockH+=1;invalidatePiles();}},
-  beamw:{n:'Supernova lens',d:'+30% beam width',max:3,cls:'witch',f:s=>s.beamW*=1.3},
-  beamd:{n:'Long cast',d:'Beam lasts 40% longer',max:3,cls:'witch',f:s=>s.beamDur*=1.4},
-  mana:{n:'Star eater',d:'-15% beam cooldown',max:3,cls:'witch',f:s=>s.beamCd*=.85},
-  perch:{n:'High ground',d:'+30% bonus damage against lower targets',max:4,cls:'ninja',f:s=>s.perch+=.3},
-  leap:{n:'Crane step',d:'+30% max leap range and harder landings. You still land on the cursor',max:3,cls:'ninja',f:s=>s.leap*=1.3},
-  smoke:{n:'Thick smoke',d:'Smoke lasts 1.5s longer',max:3,cls:'ninja',f:s=>s.smoke+=1.5},
-  harvest:{n:'Servo boost',d:'Drones fire 20% faster',max:4,cls:'eng',f:s=>s.droneRate*=1.2},
-  turret:{n:'Drone bay',d:'+1 combat drone',max:6,cls:'eng',f:s=>{s.droneCount++;addDrone();}},
-  tdmg:{n:'Tungsten rounds',d:'Gunner drones deal 35% more damage',max:4,cls:'eng',f:s=>s.turretDmg*=1.35},
-  reach:{n:'Warheads',d:'Drone strike missiles hit 40% harder',max:3,cls:'eng',f:s=>s.strike*=1.4},
-  dronehp:{n:'Long-range optics',d:'Drones engage 35% farther away',max:3,cls:'eng',f:s=>s.droneRange*=1.35},
+  // Repeatables add to the base stat instead of multiplying: endless picks grow your power steadily, not exponentially.
+  grit:{n:'Grit',d:'+20% base damage and +12% base fire rate',max:Infinity,rep:true,f:s=>{s.dmg+=.2;s.rate+=.12;}},
+  hardened:{n:'Hardened',d:'+40 max HP',max:Infinity,rep:true,f:(s,p)=>{p.maxHp+=40;p.hp+=40;}},
+  missiles:{n:'Wide bore',d:'Shockwave cone 15% wider',max:6,cls:'mecha',f:s=>s.coneW*=1.15,
+    evo:{n:'Full circle',d:'The shockwave cannon fires in every direction at once'}},
+  blast:{n:'Thermobaric',d:'Shockwave reaches 12% farther and hits 15% harder',max:6,cls:'mecha',f:s=>{s.blast*=1.12;s.coneDmg=(s.coneDmg||1)*1.15;},
+    evo:{n:'Aftershock',d:'A second shockwave follows every blast down the same line'}},
+  legs:{n:'Climber legs',d:'Climb piles 15% faster and bog down less on top',max:6,cls:'mecha',f:(s,p)=>{p.climbK*=.85;p.slow*=.9;p.blockH+=1;invalidatePiles();},
+    evo:{n:'Pile driver',d:'Standing on a pile, the frame stomps every 1.5s: zombies around you are thrown back and the pile underfoot is driven out into a ring wall'}},
+  beamw:{n:'Supernova lens',d:'+20% beam width',max:6,cls:'witch',f:s=>s.beamW*=1.2,
+    evo:{n:'Supernova',d:'When the beam ends, its whole lane explodes'}},
+  beamd:{n:'Long cast',d:'Beam lasts 20% longer, same total damage: a longer lane, more shots erased',max:6,cls:'witch',f:s=>s.beamDur*=1.2,
+    evo:{n:'Burning lane',d:'The beam\'s lane keeps burning for 4s after it ends'}},
+  mana:{n:'Star eater',d:'-12% beam cooldown',max:6,cls:'witch',f:s=>s.beamCd*=.88,
+    evo:{n:'Starfeed',d:'Every zombie the beam kills takes 0.15s off its cooldown'}},
+  perch:{n:'High ground',d:'+30% bonus damage against lower targets',max:6,cls:'ninja',f:s=>s.perch+=.3,
+    evo:{n:'Vantage',d:'While perched, every kunai pierces two more zombies'}},
+  leap:{n:'Crane step',d:'+15% max leap range and harder landings. You still land on the cursor',max:6,cls:'ninja',f:s=>s.leap*=1.15,
+    evo:{n:'Crane dance',d:'Shadow leap holds two charges'}},
+  smoke:{n:'Thick smoke',d:'Smoke lasts 1s longer',max:6,cls:'ninja',f:s=>s.smoke+=1,
+    evo:{n:'Infighting',d:'Zombies lost in your smoke tear into the zombies around them'}},
+  turret:{n:'Drone bay',d:'+2 combat drones',max:6,cls:'eng',f:s=>{s.droneCount+=2;addDrone();addDrone();},
+    evo:{n:'Mothership',d:'A heavy drone joins the swarm and shells the thickest crowd near you every 2.5s'}},
+  reach:{n:'Warheads',d:'Drone strike missiles hit 30% harder and blast 15% wider',max:6,cls:'eng',f:s=>{s.strike*=1.3;s.strikeR*=1.15;},
+    evo:{n:'Cluster munitions',d:'Every drone strike missile scatters four bomblets when it lands'}},
+  arc:{n:'Arc rounds',d:'Drone shots ricochet to one more zombie',max:6,cls:'eng',f:s=>s.arc++,
+    evo:{n:'Storm rounds',d:'Every ricochet can fork into two rounds'}},
 };
 
 /* ---------- State ---------- */
@@ -451,11 +478,11 @@ addEventListener('resize',resize);resize();
 function newGame(cls){
   lastCls=cls;const c=CLASSES[cls];
   pile.fill(0);paintGround();invalidatePiles();
-  const p={x:W/2,y:H/2,r:c.r,hp:c.hp,maxHp:c.hp,face:0,inv:0,cdA:0,cdB:0,fireT:0,blockH:c.blockH,slow:c.slow,climbK:c.climb,lastMult:1,blinks:2,blinkMax:2,
+  const p={x:W/2,y:H/2,r:c.r,hp:c.hp,maxHp:c.hp,face:0,inv:0,cdA:0,cdB:0,fireT:0,blockH:c.blockH,slow:c.slow,climbK:c.climb,lastMult:1,blinks:2,blinkMax:2,leaps:1,leapMax:1,stompT:0,
     dash:0,dashX:0,dashY:0,leap:0,lx0:0,ly0:0,lx1:0,ly1:0,charge:0,charging:false,wading:false,blockedT:0,perched:false,moving:false};
-  G={cls,c,p,t:0,kills:0,level:1,xp:0,xpNext:6,pending:0,zombies:[],bullets:[],eb:[],gems:[],fx:[],texts:[],rings:[],
-    bosses:[],missiles:[],smokes:[],beam:null,spawnAcc:0,shake:0,nextBoss:120,bossIdx:0,nextHorde:25,
-    picks:{},st:{dmg:1,rate:1,proj:0,speedMul:1,pickup:150,regen:0,cdMul:1,coneW:1,blast:1,beamW:1,beamDur:1,beamCd:1,perch:1.3,leap:1,smoke:3.5,harvest:2.2,turretCap:3,turretDmg:1,droneCount:2,droneRate:1,droneRange:1,strike:1},
+  G={cls,c,p,t:0,kills:0,level:1,xp:0,xpNext:xpFor(1),pending:0,zombies:[],bullets:[],eb:[],gems:[],fx:[],texts:[],rings:[],
+    seenElite:{},hurtBy:{},lastHurt:null,bosses:[],missiles:[],smokes:[],beam:null,spawnAcc:0,shake:0,nextBoss:120,bossIdx:0,nextWave:STAGES[0][0].at,evo:{},lanes:[],aftershock:null,motherT:2,
+    picks:{},st:{dmg:1,rate:1,proj:0,speedMul:1,pickup:150,regen:0,cdMul:1,coneW:1,blast:1,beamW:1,beamDur:1,beamCd:1,perch:1.3,leap:1,smoke:3.5,droneCount:2,arc:0,strike:1,strikeR:1},
     cam:{x:W/2,y:H/2},maxPile:0,bossKills:0,decayAcc:0};
   pileDirty=true;
   G.drones=[];if(cls==='eng'){addDrone();addDrone();}
@@ -464,8 +491,6 @@ function newGame(cls){
   $('select').hidden=true;$('over').hidden=true;$('levelup').hidden=true;$('pause').hidden=true;$('hud').hidden=false;
   $('who').textContent=c.name+' · '+c.title;$('who').style.color=c.color;
   $('nA').textContent=c.A;$('nB').textContent=c.B;
-  $('legendLine').textContent=cls==='ninja'?'· stand higher than a zombie for bonus damage':'· red outline = slow going';
-  $('legendLine').style.color=cls==='ninja'?'#43d6c5':'#ff6e50';
   if($('modeSel').value==='con')setupConductorTrial(+$('trialLvl').value);
   else banner(c.name.toUpperCase(),'Survive. A boss arrives every 2 minutes.');
 }
@@ -481,31 +506,149 @@ function banner(t,sub){const b=$('banner');b.innerHTML='';b.append(t);if(sub){co
 const ZC=50,ZG=Math.ceil(W/ZC),zgrid=Array.from({length:ZG*ZG},()=>[]);
 function zgi(x,y){return clamp((y/ZC)|0,0,ZG-1)*ZG+clamp((x/ZC)|0,0,ZG-1);}
 function buildGrid(){for(const b of zgrid)b.length=0;for(const z of G.zombies)if(!z.dead)zgrid[zgi(z.x,z.y)].push(z);}
+const SEP_MAX=6,FAR_R=900,FAR_STEP=3;
+function separate(z){
+  const r=z.r+18,c0=clamp(((z.x-r)/ZC)|0,0,ZG-1),c1=clamp(((z.x+r)/ZC)|0,0,ZG-1),r0=clamp(((z.y-r)/ZC)|0,0,ZG-1),r1=clamp(((z.y+r)/ZC)|0,0,ZG-1);
+  let n=0;
+  for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){const b=zgrid[cy*ZG+cx];
+    for(let i=0;i<b.length;i++){const o=b[i];if(o===z||o.dead)continue;const ddx=z.x-o.x,ddy=z.y-o.y,rr=z.r+o.r,dd=ddx*ddx+ddy*ddy;
+      if(dd>0&&dd<rr*rr){const d=Math.sqrt(dd),push=(rr-d)*.5;z.x+=ddx/d*push;z.y+=ddy/d*push;if(++n>=SEP_MAX)return;}}}
+}
 function near(x,y,r,fn){const c0=clamp(((x-r)/ZC)|0,0,ZG-1),c1=clamp(((x+r)/ZC)|0,0,ZG-1),r0=clamp(((y-r)/ZC)|0,0,ZG-1),r1=clamp(((y+r)/ZC)|0,0,ZG-1);
   for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){const b=zgrid[cy*ZG+cx];for(let i=0;i<b.length;i++)if(!b[i].dead)fn(b[i]);}}
+function zScale(){return 1+G.t/70+(G.t/200)**2;}
+// zombies move faster the longer the run goes: +1/ZOMBIE_SPEEDUP of their speed per second (2x at 15:00)
+const ZOMBIE_SPEEDUP=900;
 function makeZ(type,x,y){
-  const s=1+G.t/70;let z;
+  // zombies get tougher on a curve over the run, and hit harder in a straight line
+  const s=zScale(),hit=1+G.t/360;let z;
   if(type==='runner')z={r:8,hp:7*s,sp:rand(110,135),dps:10,color:'#a3ad80',corpses:2,xp:1};
   else if(type==='brute')z={r:17,hp:80*s,sp:rand(36,44),dps:28,color:'#4a5838',corpses:8,xp:5};
   else if(type==='spitter')z={r:10,hp:16*s,sp:rand(50,62),dps:8,color:'#c8dc4a',corpses:3,xp:2,shot:rand(1,2.5)};
   else z={r:10,hp:13*s,sp:rand(48,66),dps:13,color:'#6d7f50',corpses:3,xp:1};
-  Object.assign(z,{type,x,y,maxHp:z.hp,flash:0,stun:0,conf:0,cang:0,dead:false});
+  z.dps*=hit;z.sp*=1+G.t/ZOMBIE_SPEEDUP;
+  // every zombie carries every field from birth: one object shape keeps the update loop fast with thousands of them
+  z={r:z.r,hp:z.hp,sp:z.sp,dps:z.dps,color:z.color,corpses:z.corpses,xp:z.xp,shot:z.shot||0,type,x,y,maxHp:z.hp,flash:0,stun:0,conf:0,cang:0,dead:false,
+    climb:0,elev:0,rally:0,rise:0,elite:null,hold:0,u:0,forming:false,golemInit:false,burnT:0};
   G.zombies.push(z);return z;
 }
 function spawnPos(minD){
-  const R=Math.hypot(vw,vh)/2+40;
+  // spawn just past the screen edge, but never closer than a typical desktop screen (tiny or hidden windows)
+  const R=Math.max(520,Math.hypot(vw,vh)/2+40);
   for(let k=0;k<8;k++){const a=Math.random()*TAU,d=R+rand(0,160);const x=clamp(G.p.x+Math.cos(a)*d,20,W-20),y=clamp(G.p.y+Math.sin(a)*d,20,H-20);if(d2(x,y,G.p.x,G.p.y)>(minD||380)**2)return[x,y];}
   return[clamp(G.p.x+R,20,W-20),clamp(G.p.y,20,H-20)];
 }
 function spawnTick(dt){
-  if(G.zombies.length>=700)return;
-  G.spawnAcc+=dt*(6+G.t/3.5);
+  G.spawnAcc+=dt*(TRICKLE_BASE+G.t/TRICKLE_GROW);
   let spitN=0;for(const z of G.zombies)if(z.type==='spitter')spitN++; // cap live spitters so ranged fire stays readable
   while(G.spawnAcc>=1){G.spawnAcc--;const[x,y]=spawnPos();const r=Math.random();
     const type=G.t>60&&r<.07+G.t/2500?'brute':G.t>60&&r<.12&&spitN++<12?'spitter':G.t>20&&r<.4?'runner':'walker';makeZ(type,x,y);}
-  if(G.t>=G.nextHorde){G.nextHorde+=40;banner('Horde incoming','A wall of the dead from one side');
-    const a=Math.random()*TAU,R=Math.hypot(vw,vh)/2+80;
-    for(let i=0;i<110;i++){const sp=rand(-.5,.5);const x=clamp(G.p.x+Math.cos(a+sp)*(R+rand(0,140)),20,W-20),y=clamp(G.p.y+Math.sin(a+sp)*(R+rand(0,140)),20,H-20);makeZ(G.t>100&&i%9===0?'brute':'walker',x,y);}}
+  waveTick();
+}
+/* ---------- Waves ---------- */
+// Elites: much tougher zombies, each with one trait that changes how you fight the horde around it.
+const ELITES={
+  howler:{n:'Howler',base:'walker',col:'#f2a03c',sp:72,hp:5,info:'Howlers make every zombie near them run faster'},
+  burrower:{n:'Burrower',base:'walker',col:'#b9895a',sp:64,hp:5,info:'Burrowers ignore piles and dig trenches through them'},
+  bloater:{n:'Bloater',base:'brute',col:'#9fc45a',sp:30,hp:3,info:'Bloaters burst when they die, hurting everything nearby, you included'},
+};
+// rallied zombies (near a Howler, or hit by a Horde Lord's war cry) move RALLY times faster
+const RALLY=1.4,HOWL_R=200,BLOAT_R=120;
+function makeElite(kind,x,y){
+  const e=ELITES[kind],z=makeZ(e.base,x,y);
+  z.elite=kind;z.hp=z.maxHp=z.hp*e.hp;z.r=Math.round(z.r*1.4);z.sp=e.sp*rand(.95,1.05)*(1+G.t/ZOMBIE_SPEEDUP);
+  z.xp*=5;z.corpses*=3;z.dps*=1.3;z.color=e.col;return z;
+}
+// a Bloater's death: acid that hurts you and the dead around it, and its bodies sprayed into a ring
+function bloaterBurst(z,ob){
+  const p=G.p;ring(z.x,z.y,BLOAT_R,'#9fc45a',.45);particle(z.x,z.y,30,'#b8dc6a',260,.5,3);G.shake=Math.max(G.shake,7);
+  if(d2(z.x,z.y,p.x,p.y)<(BLOAT_R+p.r)**2)damageP(25*(1+G.t/360),'Bloater burst');
+  near(z.x,z.y,BLOAT_R,o=>{if(o!==z&&d2(o.x,o.y,z.x,z.y)<BLOAT_R*BLOAT_R)hurtZ(o,52*zScale(),false);});
+  if(!ob)for(let i=0;i<8;i++){const a=i/8*TAU+rand(-.3,.3),d=rand(50,BLOAT_R);addCorpse(clamp(z.x+Math.cos(a)*d,1,W-1),clamp(z.y+Math.sin(a)*d,1,H-1),z.corpses/8);}
+}
+/* Crafted waves. The run is cut into 2-minute stages that end in a boss; each stage plays its own waves, and each
+   wave is a check on a different part of your kit:
+     wall    a wall of the dead from one side          frontal area damage
+     pincer  walls from two opposite sides             turning, splitting your damage
+     ring    a ring closing in from every direction    breaking out, damage all around you
+     rush    runners from two sides                    reacting fast
+     ranged  spitters that hold back and shoot         reaching enemies at range, dodging
+     elites  a pack of elites with a few escorts       single-target damage
+     brutes  a slow line of brutes                     sustained damage
+     burrow  burrowers from every side                 your pile walls won't hold
+     bloat   bloaters inside a crowd                   where you pop them
+   `n` is the size of the main body; `el` adds elites (or names the burrowers / bloaters); `lord` puts a Horde Lord
+   at its head; `also` stacks a second wave on the same beat. After the last stage the late stages repeat, bigger
+   each time round. */
+const TRICKLE_BASE=4,TRICKLE_GROW=8,LORD_MAX=2,LORD_HP=700,LORD_CRY_R=380;
+const STAGES=[
+  [{at:20,kind:'wall',n:50},{at:45,kind:'rush',n:24},{at:70,kind:'ring',n:50},{at:95,kind:'wall',n:80,brutes:6}],
+  [{at:20,kind:'ranged',n:10},{at:45,kind:'elites',n:20,el:['howler','howler','howler']},{at:70,kind:'ring',n:90,runners:.4},{at:95,kind:'burrow',el:6,also:{kind:'wall',n:70}}],
+  [{at:20,kind:'pincer',n:70},{at:45,kind:'bloat',el:5,n:60},{at:70,kind:'ranged',n:16,ring:true},{at:95,kind:'wall',n:110,lord:true}],
+  [{at:20,kind:'elites',n:30,el:['howler','burrower','bloater','howler','burrower','bloater','howler','bloater']},{at:45,kind:'brutes',n:24},
+   {at:70,kind:'ring',n:140,also:{kind:'ranged',n:10}},{at:95,kind:'pincer',n:90,lord:true}],
+  [{at:20,kind:'burrow',el:12,also:{kind:'ring',n:100}},{at:45,kind:'ranged',n:24,ring:true},{at:70,kind:'elites',n:40,el:['howler','howler','burrower','burrower','bloater','bloater','howler','burrower','bloater','howler','bloater','burrower']},
+   {at:95,kind:'wall',n:150,lord:true,also:{kind:'ring',n:120}}],
+];
+const WAVE_INFO={
+  wall:['Horde','A wall of the dead from one side'],pincer:['Pincer','Walls closing from two sides'],
+  ring:['Surrounded','A ring of the dead closing from every side'],rush:['Runner rush','Fast ones, from two sides'],
+  ranged:['Spitter line','Spitters hold back and shoot: close in or keep moving'],elites:['Elite pack','Tough ones with escorts: focus them down'],
+  brutes:['Brute line','A slow wall of brutes'],burrow:['Burrowers','They dig through piles: your walls won\'t hold'],
+  bloat:['Bloaters','They burst when they die: pop them away from you'],
+};
+// the waves of stage s; past the written stages, the last three repeat, a third bigger each time round
+function stageWaves(s){
+  if(s<STAGES.length)return STAGES[s];
+  const L=STAGES.length,r=Math.floor((s-L)/3)+1,src=STAGES[L-3+(s-L)%3],k=1+r/3;
+  const grow=w=>({...w,n:w.n&&Math.round(w.n*k),el:typeof w.el==='number'?Math.round(w.el*k):w.el&&w.el.concat(w.el.slice(0,Math.round(w.el.length*(k-1)))),also:w.also&&grow(w.also)});
+  return src.map(grow);
+}
+// the wave due at G.nextWave plays, and the next one is queued (it may fall in the next stage)
+function waveTick(){
+  if(G.t<G.nextWave)return;
+  const s=Math.floor(G.nextWave/120),off=G.nextWave-s*120,list=stageWaves(s);
+  for(const w of list)if(Math.abs(w.at-off)<.01)spawnWave(w,true);
+  const nx=list.find(w=>w.at>off+.01);
+  G.nextWave=nx?s*120+nx.at:(s+1)*120+stageWaves(s+1)[0].at;
+}
+function nextWaveInfo(){const s=Math.floor(G.nextWave/120),off=G.nextWave-s*120,w=stageWaves(s).find(w=>Math.abs(w.at-off)<.01);return w&&WAVE_INFO[w.kind][0];}
+function spawnLord(x,y){const hp=bossHp(LORD_HP);G.bosses.push({type:'lord',name:'Horde Lord',x,y,r:32,hp,maxHp:hp,state:'walk',cry:4,t:0,flash:0});}
+function spawnWave(w,announce){
+  const p=G.p,R=Math.max(560,Math.hypot(vw,vh)/2+80),a=Math.random()*TAU,fresh=[];
+  const at=(ang,d)=>[clamp(p.x+Math.cos(ang)*d,20,W-20),clamp(p.y+Math.sin(ang)*d,20,H-20)];
+  const side=(ang,spread,back)=>at(ang+rand(-spread,spread),R+back);
+  const elite=(k,x,y)=>{makeElite(k,x,y);if(!G.seenElite[k]){G.seenElite[k]=1;fresh.push(k);}};
+  const mook=(i,brute)=>brute?'brute':w.runners&&Math.random()<w.runners?'runner':G.t>100&&i%9===0?'brute':'walker';
+  if(w.kind==='wall'||w.kind==='pincer'){
+    const sides=w.kind==='pincer'?[a,a+Math.PI]:[a];
+    sides.forEach((sa,si)=>{const n=Math.round(w.n/sides.length);
+      for(let i=0;i<n;i++)makeZ(mook(i,w.brutes&&i<w.brutes),...side(sa,.5,rand(0,140)));
+      if(w.lord&&si===0&&G.bosses.filter(b=>b.type==='lord').length<LORD_MAX)spawnLord(...side(sa,.08,200));});
+  } else if(w.kind==='ring'){
+    // evenly round you, just off screen, all arriving together
+    for(let i=0;i<w.n;i++)makeZ(mook(i),...at(i/w.n*TAU+rand(-.03,.03),R+rand(0,60)));
+  } else if(w.kind==='rush'){
+    for(let i=0;i<w.n;i++)makeZ('runner',...side(i%2?a:a+Math.PI,.35,rand(0,100)));
+  } else if(w.kind==='ranged'){
+    // spitters that stop well short of you: in an arc on one side, or all the way round
+    for(let i=0;i<w.n;i++){const ang=w.ring?i/w.n*TAU:a+(i/(w.n-1||1)-.5)*1.6;const z=makeZ('spitter',...at(ang,R+rand(0,80)));z.hold=rand(380,460);z.hp=z.maxHp=z.hp*2;}
+  } else if(w.kind==='elites'){
+    for(const k of w.el)elite(k,...side(a,.35,rand(0,120)));
+    for(let i=0;i<w.n;i++)makeZ(mook(i),...side(a,.45,rand(40,180)));
+  } else if(w.kind==='brutes'){
+    for(let i=0;i<w.n;i++)makeZ('brute',...at(a+(i/(w.n-1||1)-.5)*1.2,R+rand(0,40)));
+  } else if(w.kind==='burrow'){
+    for(let i=0;i<w.el;i++)elite('burrower',...at(i/w.el*TAU+rand(-.2,.2),R+rand(0,120)));
+  } else if(w.kind==='bloat'){
+    for(let i=0;i<w.el;i++)elite('bloater',...side(a,.4,rand(40,120)));
+    for(let i=0;i<w.n;i++)makeZ(mook(i),...side(a,.5,rand(0,160)));
+  }
+  if(w.also)spawnWave(w.also,false);
+  if(!announce)return;
+  const lord=w.lord&&!G.seenElite.lord;if(w.lord)G.seenElite.lord=1;
+  const[t,sub]=WAVE_INFO[w.kind],extra=w.also?' · and '+WAVE_INFO[w.also.kind][0].toLowerCase():'';
+  banner(w.lord?'Horde Lord':t,fresh.length?fresh.map(k=>ELITES[k].info).join('. '):lord?'It leads the horde. Its war cry makes every zombie around it run faster.':sub+extra);
 }
 // Ninja high ground: a kunai fired from higher than its target's footing deals the bonus.
 function hgDmg(b,t){if(b.hh===undefined||b.hh<=pileAt(t.x,t.y)+.5)return b.dmg;if(Math.random()<.3)G.fx.push({x:t.x,y:t.y-8,vx:0,vy:-60,life:.3,max:.3,color:'#43d6c5',size:3});return b.dmg*G.st.perch;}
@@ -513,7 +656,8 @@ function hurtZ(z,dmg,ob){if(z.dead)return;z.hp-=dmg;z.flash=.08;if(z.hp<=0)killZ
 function killZ(z,ob){
   z.dead=true;G.kills++;dropGem(z.x,z.y,z.xp);
   if(ob){particle(z.x,z.y,6,'#ffb36b',160,.4,2);}
-  else{addCorpse(z.x,z.y,z.corpses);splat(z.x,z.y,z.type==='brute');particle(z.x,z.y,4,'#7a1c1c',90,.35,2);}
+  else if(z.elite!=='bloater'){addCorpse(z.x,z.y,z.corpses);splat(z.x,z.y,z.type==='brute');particle(z.x,z.y,4,'#7a1c1c',90,.35,2);}
+  if(z.elite==='bloater')bloaterBurst(z,ob);
 }
 function dropGem(x,y,v){
   for(let i=G.gems.length-1;i>=Math.max(0,G.gems.length-40);i--){const g=G.gems[i];if(d2(g.x,g.y,x,y)<900){g.v+=v;return;}}
@@ -522,23 +666,12 @@ function dropGem(x,y,v){
 }
 
 /* ---------- Bosses ---------- */
-// Rough sustained damage per second the current pilot + build can put on a single big target.
-function estPlayerDPS(){
-  const c=G.c,st=G.st,f=c.fire;
-  let dps=f.dmg*st.dmg*(f.count+st.proj)*st.rate/f.rate;
-  if(G.cls==='witch')dps=dps*.6+90*st.dmg*.8*st.beamDur/cdAFor();
-  else if(G.cls==='ninja')dps*=.4+.6*st.perch;
-  else if(G.cls==='mecha')dps+=(20+40)*.6*st.dmg/cdAFor();
-  else if(G.cls==='eng'){const n=st.droneCount;dps+=n*10*st.turretDmg*st.dmg*st.droneRate/.22*1.4+n*40*st.strike*.6*st.dmg/cdAFor();}
-  return dps;
-}
-// Boss HP targets ~20s of focused fire from the build you have when it arrives (never below the base),
-// and each later boss is a bit tougher on top of that.
-const BOSS_TTK=20;
-// How much of the estimate actually lands on a moving boss, measured per pilot in focused-fire tests
-// (beam and spread shots miss more; drones and missiles track).
-const BOSS_HIT={mecha:.45,witch:.32,ninja:.2,eng:.65};
-function bossHp(base){return Math.max(base,BOSS_TTK*estPlayerDPS()*BOSS_HIT[G.cls])*(1+G.bossIdx*.25);}
+// Boss health follows one curve over the run, the same for every pilot: how fast you kill a boss is part of
+// your pilot and build, not something the game corrects for. `base` is the health at 2:00.
+const BOSS_GROW=1.6;
+// The Juggernaut is a wall of meat: a few seconds of focused fire must not be enough.
+const JUG_HP=3500;
+function bossHp(base){return base*Math.pow(Math.max(G.t,60)/120,BOSS_GROW);}
 // Grave Conductor golems ("risen"): one per ritual, built from up to GOLEM_BODIES bodies, at most GOLEM_MAX alive.
 // A golem holds the bodies it absorbed and drops them all when it dies.
 const GOLEM_MAX=3,GOLEM_BODIES=300;
@@ -563,15 +696,35 @@ function findRitualPile(b){
     const h=pile[cy*GW+cx];if(h<4)continue;const x=cx*CELL+CELL/2,y=cy*CELL+CELL/2,sc=h-Math.hypot(x-b.x,y-b.y)/120;if(sc>bs){bs=sc;best={x,y};}}
   return best;
 }
+// The Wake, the final boss (10:00). Each toll raises the corpse piles as zombies, biggest piles first, WAKE_BODIES
+// bodies per zombie (what a walker leaves when it dies, so bodies are moved, never created or destroyed). The more
+// dead lie on the field, the worse every toll gets, and the pile you are standing on is the first to stand up.
+const WAKE_HP=9000,WAKE_BODIES=3,WAKE_RAISE=360;
+function planRising(){
+  const cells=[];for(let i=0;i<pile.length;i++)if(pile[i]>=WAKE_BODIES)cells.push(i);
+  cells.sort((a,b)=>pile[b]-pile[a]);
+  const room=WAKE_RAISE,plan=[];let n=0;
+  for(const i of cells){if(n>=room)break;const k=Math.min(room-n,Math.floor(pile[i]/WAKE_BODIES));plan.push({i,k,x:(i%GW)*CELL+CELL/2,y:((i/GW)|0)*CELL+CELL/2});n+=k;}
+  return plan;
+}
+function raiseDead(plan){
+  let n=0;
+  for(const c of plan){const k=Math.min(c.k,Math.floor(pile[c.i]/WAKE_BODIES));if(k<=0)continue;pile[c.i]-=k*WAKE_BODIES;
+    for(let j=0;j<k;j++){const z=makeZ(G.t>20&&Math.random()<.3?'runner':'walker',clamp(c.x+rand(-12,12),12,W-12),clamp(c.y+rand(-12,12),12,H-12));
+      z.rise=rand(.6,1.3);z.corpses=WAKE_BODIES;z.color='#8b8398';n++;}}
+  pileDirty=true;invalidatePiles();return n;
+}
 function spawnBoss(type,count){
   const[x,y]=spawnPos(420);
   if(type==='jug'){
     // a stampede splits the health: each of n Juggernauts gets 70% of a lone one's, and their charges are staggered
-    const n=count||1,hp=bossHp(1500)*(n>1?.7:1);
+    const n=count||1,hp=bossHp(JUG_HP)*(n>1?.7:1);
     for(let i=0;i<n;i++){const[jx,jy]=i?spawnPos(420):[x,y];
       G.bosses.push({type,name:'The Juggernaut',x:jx,y:jy,r:38,hp,maxHp:hp,state:'walk',t:2.5+i*1.3,ang:0,hit:false,flash:0});}
     if(n>1)banner('Juggernaut stampede',`${n} of them. Bait one into another to stun both.`);
     else banner('The Juggernaut','Plows through piles and the horde, carving channels. Make it hit a wall to stun it.');}
+  else if(type==='wake'){const hp=bossHp(WAKE_HP);G.bosses.push({type,name:'The Wake',x,y,r:40,hp,maxHp:hp,state:'walk',toll:4,t:0,plan:null,flash:0});
+    banner('The Wake','Each toll of her bell raises the dead from every pile on the field. She is rooted while she rings.');}
   else{const hp=bossHp(1800);G.bosses.push({type,name:'Grave Conductor',x,y,r:30,hp,maxHp:hp,volley:2.5,ritual:4,spiral:0,marks:[],flash:0,strafe:1});
     banner('Grave Conductor','Builds golems from big piles. He is rooted while casting: hit him then, or kill the golem as it forms.');}
   G.bossIdx++;
@@ -580,6 +733,7 @@ function hurtBoss(b,dmg){if(b.dead)return;b.hp-=dmg*(b.state==='stun'?2:1);b.fla
   if(!b.enraged&&b.hp<b.maxHp/2&&b.hp>0){b.enraged=true;G.shake=Math.max(G.shake,10);ring(b.x,b.y,120,'#d4553a',.5);popText(b.x,b.y-50,'ENRAGED','#d4553a');}
   if(b.hp<=0){b.dead=true;G.bossKills++;if(b.golem&&!b.golem.dead)b.golem.forming=false;G.shake=14;particle(b.x,b.y,60,'#d9b3ff',300,1,3);ring(b.x,b.y,140,'#d9b3ff',.6);
     for(let i=0;i<14;i++)dropGem(b.x+rand(-60,60),b.y+rand(-60,60),6);banner('Boss down','');
+    if(b.type==='wake'&&!G.won){G.won=G.t;banner('Laid to rest','The dead lie still.');const g=G;setTimeout(()=>{if(G===g&&state==='play')endRun(true);},2500);}
     if(G.trial&&b.type==='con'&&!G.trial.cleared){G.trial.cleared=G.t;const g=G;setTimeout(()=>{if(G===g&&state==='play')endRun(true);},1500);}}}
 function updateBosses(dt){
   const p=G.p;
@@ -588,13 +742,13 @@ function updateBosses(dt){
     const dx=p.x-b.x,dy=p.y-b.y,dist=Math.hypot(dx,dy)||1;
     if(b.type==='jug'){
       b.t-=dt;
-      if(b.state==='walk'){const ws=b.enraged?80:58;b.x+=dx/dist*ws*dt;b.y+=dy/dist*ws*dt;if(b.t<=0){b.state='wind';b.t=b.enraged?.6:.85;b.ang=Math.atan2(dy,dx);}}
+      if(b.state==='walk'){const ws=b.enraged?92:68;b.x+=dx/dist*ws*dt;b.y+=dy/dist*ws*dt;if(b.t<=0){b.state='wind';b.t=b.enraged?.55:.75;b.ang=Math.atan2(dy,dx);}}
       else if(b.state==='wind'){if(b.t<=0){b.state='charge';b.t=1.4;b.hit=false;}}
       else if(b.state==='charge'){
         // plows straight through: deep piles slow it a little, but nothing stops it short of a wall.
         // Bodies and zombies in its path are thrown to either side, cutting a channel through pile and horde.
         const ux=Math.cos(b.ang),uy=Math.sin(b.ang),nx=-uy,ny=ux;
-        const sp=(b.enraged?950:760)/(1+.03*pileAt(b.x,b.y));b.x+=ux*sp*dt;b.y+=uy*sp*dt;
+        const sp=(b.enraged?1050:860)/(1+.03*pileAt(b.x,b.y));b.x+=ux*sp*dt;b.y+=uy*sp*dt;
         const moved=plowPile(b.x,b.y,b.ang,b.r+8);
         if(moved>.5){G.shake=Math.max(G.shake,4);const side=Math.random()<.5?1:-1;
           G.fx.push({x:b.x+nx*side*b.r,y:b.y+ny*side*b.r,vx:nx*side*rand(180,320)+ux*60,vy:ny*side*rand(180,320)+uy*60,life:.5,max:.5,color:'#6c7c5c',size:4});}
@@ -605,13 +759,32 @@ function updateBosses(dt){
         for(const o of G.bosses){if(o===b||o.dead||o.type!=='jug'||o.state==='stun')continue;if(d2(o.x,o.y,b.x,b.y)<(o.r+b.r)**2){
           b.state=o.state='stun';b.t=o.t=2.8;G.shake=16;ring((b.x+o.x)/2,(b.y+o.y)/2,90,'#f2c14e',.5);popText((b.x+o.x)/2,(b.y+o.y)/2-50,'CLASH','#f2c14e');particle((b.x+o.x)/2,(b.y+o.y)/2,30,'#7d6a52',300,.6,3);}}
         if(b.state==='charge'&&(b.x<=b.r||b.y<=b.r||b.x>=W-b.r||b.y>=H-b.r)){b.state='stun';b.t=2.4;G.shake=12;ring(b.x,b.y,60,'#f2c14e',.4);popText(b.x,b.y-40,'STUNNED','#f2c14e');}
-        if(!b.hit&&dist<b.r+p.r+4&&p.inv<=0){b.hit=true;damageP(b.enraged?65:50);p.x+=nx*(((p.x-b.x)*nx+(p.y-b.y)*ny)>=0?1:-1)*50;p.y+=ny*(((p.x-b.x)*nx+(p.y-b.y)*ny)>=0?1:-1)*50;}
-        if(b.t<=0&&b.state==='charge'){b.state='recover';b.t=1.2;jugSlam(b);}
+        if(!b.hit&&dist<b.r+p.r+4&&p.inv<=0){b.hit=true;damageP(b.enraged?80:60,'Juggernaut charge');const side=((p.x-b.x)*nx+(p.y-b.y)*ny)>=0?1:-1;p.x=clamp(p.x+nx*side*50,p.r,W-p.r);p.y=clamp(p.y+ny*side*50,p.r,H-p.r);}
+        if(b.t<=0&&b.state==='charge'){b.state='recover';b.t=.9;jugSlam(b);}
       }
-      else if(b.state==='recover'){if(b.t<=0){b.state='walk';b.t=b.enraged?1.2:2.4;}}
+      else if(b.state==='recover'){if(b.t<=0){b.state='walk';b.t=b.enraged?.9:1.6;}}
       else if(b.state==='stun'){if(b.t<=0){b.state='walk';b.t=2.2;}}
       b.x=clamp(b.x,b.r,W-b.r);b.y=clamp(b.y,b.r,H-b.r);
-      if(b.state!=='charge'&&b.state!=='stun'&&dist<b.r+p.r)damageP(40*dt);
+      if(b.state!=='charge'&&b.state!=='stun'&&dist<b.r+p.r)damageP(55*dt,'Juggernaut');
+    } else if(b.type==='wake'){
+      // drifts toward you; when the toll is due she stops, rings (the telegraph), and the dead rise
+      b.toll-=dt;
+      if(b.state==='walk'){
+        const want=dist>280?1:dist<170?-.6:0,sp=b.enraged?62:46;b.x+=dx/dist*want*sp*dt;b.y+=dy/dist*want*sp*dt;
+        if(b.toll<=0){b.state='toll';b.t=b.enraged?1.7:2.5;b.plan=planRising();popText(b.x,b.y-60,'THE BELL TOLLS','#d9b3ff');}}
+      else if(b.state==='toll'){b.t-=dt;
+        if(b.t<=0){const n=raiseDead(b.plan||[]);b.plan=null;b.state='walk';b.toll=b.enraged?9:13;G.shake=18;ring(b.x,b.y,420,'#d9b3ff',.8);
+          if(n)banner('The dead rise',n+' of them');}}
+      b.x=clamp(b.x,b.r,W-b.r);b.y=clamp(b.y,b.r,H-b.r);
+      if(dist<b.r+p.r)damageP(30*dt,'The Wake');
+    } else if(b.type==='lord'){
+      // marches with its horde; every few seconds it stops to bellow, and every zombie in earshot runs faster
+      if(b.state==='walk'){const sp=b.enraged?72:54;b.x+=dx/dist*sp*dt;b.y+=dy/dist*sp*dt;b.cry-=dt;
+        if(b.cry<=0){b.state='cry';b.t=.9;popText(b.x,b.y-50,'WAR CRY','#f2a03c');}}
+      else{b.t-=dt;if(b.t<=0){b.state='walk';b.cry=b.enraged?5:7;G.shake=Math.max(G.shake,8);ring(b.x,b.y,LORD_CRY_R,'#f2a03c',.6);
+        near(b.x,b.y,LORD_CRY_R,z=>{if(d2(z.x,z.y,b.x,b.y)<LORD_CRY_R*LORD_CRY_R)z.rally=Math.max(z.rally||0,4);});}}
+      b.x=clamp(b.x,b.r,W-b.r);b.y=clamp(b.y,b.r,H-b.r);
+      if(dist<b.r+p.r)damageP(35*dt,'Horde Lord');
     } else {
       // Grave Conductor: roams to the biggest nearby pile, then plants himself and casts a ritual that drains the
       // pile into a single growing golem while firing rings of bullets outward. Rooted while casting.
@@ -641,7 +814,7 @@ function updateBosses(dt){
           b.state='roam';b.cd=b.enraged?2.5:4;b.target=null;b.golem=null;}
       }
       b.x=clamp(b.x,40,W-40);b.y=clamp(b.y,40,H-40);
-      if(dist<b.r+p.r)damageP(20*dt);
+      if(dist<b.r+p.r)damageP(20*dt,'Grave Conductor');
     }
   }
   // keep bosses from stacking into one blob; charging Juggernauts are exempt so they can still clash
@@ -651,7 +824,8 @@ function updateBosses(dt){
 }
 
 /* ---------- Player ---------- */
-function damageP(v){const p=G.p;if(p.inv>0||p.dash>0||p.leap>0)return;p.hp-=v;if(v>=5){G.shake=Math.max(G.shake,6);popText(p.x,p.y-20,'-'+Math.round(v),'#d4553a');}}
+// src names what hurt you; each run keeps a tally by source and the last hit
+function damageP(v,src){const p=G.p;if(p.inv>0||p.dash>0||p.leap>0)return;p.hp-=v;src=src||'other';G.hurtBy[src]=(G.hurtBy[src]||0)+v;G.lastHurt=src;if(v>=5){G.shake=Math.max(G.shake,6);popText(p.x,p.y-20,'-'+Math.round(v),'#d4553a');}}
 function aimAngle(){const p=G.p;if(input.mouseT>-99&&!input.joy){const wx=G.cam.x+(input.mx-vw/2),wy=G.cam.y+(input.my-vh/2);return Math.atan2(wy-p.y,wx-p.x);}return p.face;}
 // Ninja leap lands exactly on the cursor, capped at max range; touch / no mouse leaps full range along facing
 function leapTarget(){
@@ -660,7 +834,7 @@ function leapTarget(){
   return[clamp(p.x+Math.cos(a)*d,p.r,W-p.r),clamp(p.y+Math.sin(a)*d,p.r,H-p.r)];
 }
 // Ability A cooldown. The witch's Starfall beam gets 2.5% shorter per level (floor: 45% of base, ~level 23).
-function cdAFor(){const c=G.c,st=G.st;return c.cdA*st.cdMul*(G.cls==='witch'?Math.max(.45,1-.025*(G.level-1))*st.beamCd:1);}
+function cdAFor(){const c=G.c,st=G.st;return c.cdA*st.cdMul*(G.cls==='witch'?Math.max(.45,1-.05*(G.level-1))*st.beamCd:1);}
 function tryMove(dx,dy){const p=G.p;p.x=clamp(p.x+dx,p.r,W-p.r);p.y=clamp(p.y+dy,p.r,H-p.r);}
 function nearestTarget(range){
   const p=G.p;let best=null,bd=range*range;
@@ -691,7 +865,8 @@ function updatePlayer(dt){
       if(plowPile(p.x,p.y,ang,p.r+12)>.5){const side=Math.random()<.5?1:-1;G.fx.push({x:p.x+nx*side*p.r,y:p.y+ny*side*p.r,vx:nx*side*rand(160,280),vy:ny*side*rand(160,280),life:.4,max:.4,color:'#6c7c5c',size:4});}
       near(p.x,p.y,p.r+30,z=>{if(d2(z.x,z.y,p.x,p.y)<(p.r+z.r+8)**2){const side=((z.x-p.x)*nx+(z.y-p.y)*ny)>=0?1:-1,push=p.r+z.r+rand(10,26);
         z.x=clamp(z.x+nx*side*push,z.r,W-z.r);z.y=clamp(z.y+ny*side*push,z.r,H-z.r);z.stun=Math.max(z.stun,.6);hurtZ(z,30*st.dmg,false);}});}
-    for(const b of G.bosses)if(d2(b.x,b.y,p.x,p.y)<(p.r+b.r)**2)hurtBoss(b,8);
+    // a ram hits each boss once, like each zombie it throws aside
+    for(const b of G.bosses)if(!p.rammed.includes(b)&&d2(b.x,b.y,p.x,p.y)<(p.r+b.r+8)**2){p.rammed.push(b);hurtBoss(b,30*st.dmg);}
     particle(p.x,p.y,2,'#ff9a3c',60,.3,3);
   } else {
     // no pile is a wall: the higher you stand and the steeper the step ahead, the slower you go
@@ -704,20 +879,22 @@ function updatePlayer(dt){
 
   // primary weapon
   p.fireT-=dt;
-  const f=c.fire,range=f.range*(G.cls==='ninja'?1+Math.min(.3,h*.03):1);
-  if(p.fireT<=0&&p.leap<=0){let a0=null;
+  const f=c.fire,range=f?f.range*(G.cls==='ninja'?1+Math.min(.3,h*.03):1):0;
+  if(f&&p.fireT<=0&&p.leap<=0){let a0=null;
     // with a mouse, shots go where the cursor points; touch / no mouse falls back to auto-aim
     if(input.mouseT>-99&&!input.joy)a0=aimAngle();
     else{const tg=nearestTarget(range);if(tg)a0=Math.atan2(tg.y-p.y,tg.x-p.x);}
     if(a0!==null){const n=f.count+st.proj,dm=f.dmg*st.dmg;
-      for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*f.spread+rand(-.03,.03);G.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*f.speed,vy:Math.sin(a)*f.speed,life:range/f.speed,dmg:dm,hh:G.cls==='ninja'&&p.leap<=0?h:undefined,pierce:f.pierce,r:f.size,color:f.color,hit:[]});}
+      for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*f.spread+rand(-.03,.03);G.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*f.speed,vy:Math.sin(a)*f.speed,life:range/f.speed,dmg:dm,hh:G.cls==='ninja'&&p.leap<=0?h:undefined,pierce:f.pierce+(G.evo.perch&&p.perched?2:0),r:f.size,color:f.color,hit:[]});}
       p.fireT=f.rate/st.rate;}}
 
   // abilities
   const cdA=cdAFor(),cdB=c.cdB*st.cdMul;
   if(G.cls==='mecha'){
+    if(G.aftershock&&(G.aftershock.t-=dt)<=0){shockCone(G.aftershock.a,true);G.aftershock=null;}
+    if(G.evo.legs&&h>=3&&(p.stompT-=dt)<=0){p.stompT=1.5;pileDriver();}
     if(input.pA&&p.cdA<=0){p.cdA=cdA;shockCone();}
-    if(input.pB&&p.cdB<=0){p.cdB=cdB;let dx=input.x,dy=input.y;if(Math.hypot(dx,dy)<.1){const a=aimAngle();dx=Math.cos(a);dy=Math.sin(a);}const l=Math.hypot(dx,dy);p.dashX=dx/l;p.dashY=dy/l;p.dash=.24;}
+    if(input.pB&&p.cdB<=0){p.cdB=cdB;let dx=input.x,dy=input.y;if(Math.hypot(dx,dy)<.1){const a=aimAngle();dx=Math.cos(a);dy=Math.sin(a);}const l=Math.hypot(dx,dy);p.dashX=dx/l;p.dashY=dy/l;p.dash=.24;p.rammed=[];}
   } else if(G.cls==='witch'){
     if(input.A&&p.cdA<=0&&!G.beam){p.charging=true;p.charge=Math.min(1,p.charge+dt/1.1);}
     else if(p.charging){p.charging=false;if(p.charge>=.3){const ch=p.charge;G.beam={ang:aimAngle(),w:(34+60*ch)*st.beamW,t:.8*st.beamDur,max:.8*st.beamDur,len:1100,ch};p.cdA=cdA;G.shake=8;}p.charge=0;}
@@ -732,7 +909,9 @@ function updatePlayer(dt){
       p.x=clamp(p.x+Math.cos(a)*140,p.r,W-p.r);p.y=clamp(p.y+Math.sin(a)*140,p.r,H-p.r);p.inv=.4;particle(p.x,p.y,14,'#ff6fb5',120,.4,2);
     }
   } else if(G.cls==='ninja'){
-    if(input.pA&&p.cdA<=0&&p.leap<=0){p.cdA=cdA;const[tx,ty]=leapTarget();
+    // Shadow leap: charges (two once Crane step evolves), each recharging on the cooldown
+    if(p.leaps<p.leapMax&&p.cdA<=0){p.leaps++;if(p.leaps<p.leapMax)p.cdA=cdA;}
+    if(input.pA&&p.leaps>0&&p.leap<=0){if(p.leaps===p.leapMax)p.cdA=cdA;p.leaps--;const[tx,ty]=leapTarget();
       p.lx0=p.x;p.ly0=p.y;p.lx1=tx;p.ly1=ty;p.leap=.32;}
     if(input.pB&&p.cdB<=0){p.cdB=cdB;G.smokes.push({x:p.x,y:p.y,r:230,t:st.smoke,max:st.smoke});
       near(p.x,p.y,240,z=>{z.conf=st.smoke;z.cang=Math.random()*TAU;});particle(p.x,p.y,30,'#8a8f99',140,.8,5);}
@@ -747,8 +926,9 @@ function updatePlayer(dt){
 // Shockwave cannon: a cone of force toward the cursor (~300 px, ~63° wide). Every body inside is hurled to the
 // cone's far edge, clearing a fan of ground; zombies are knocked back, stunned and shredded by the flying corpses
 // (more bodies in the cone = more shrapnel damage). Zombies just past the edge are pelted by the landing bodies.
-function shockCone(){
-  const p=G.p,st=G.st,a0=aimAngle(),half=.55*st.coneW,R=300*st.blast;
+// Full circle (Wide bore evolved) fires it all the way round; Aftershock (Thermobaric evolved) repeats it 0.35s later
+function shockCone(aim,echo){
+  const p=G.p,st=G.st,a0=aim??aimAngle(),half=G.evo.missiles?Math.PI:.55*st.coneW,R=300*st.blast;
   const inCone=(x,y,extra)=>{const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy);if(d<1||d>R+(extra||0))return -1;let da=Math.atan2(dy,dx)-a0;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<=half?d:-1;};
   let moved=0;
   const c0=clamp(((p.x-R)/CELL)|0,0,GW-1),c1=clamp(((p.x+R)/CELL)|0,0,GW-1),r0=clamp(((p.y-R)/CELL)|0,0,GH-1),r1=clamp(((p.y+R)/CELL)|0,0,GH-1);
@@ -761,17 +941,23 @@ function shockCone(){
     if(h>.5&&G.fx.length<650)G.fx.push({x:px,y:py,vx:(tx-px)*3,vy:(ty-py)*3,life:.33,max:.33,color:CB[(cx+cy)&3][1],size:5});
   }
   if(moved>0)pileDirty=true;
-  const base=20*st.dmg,shrapnel=Math.min(50,moved*.4)*st.dmg;
+  const base=20*st.dmg*(st.coneDmg||1),shrapnel=Math.min(50,moved*.4)*st.dmg*(st.coneDmg||1);
   near(p.x,p.y,R+80,z=>{const d=inCone(z.x,z.y,70);if(d<0)return;
     const dx=z.x-p.x,dy=z.y-p.y,l=Math.hypot(dx,dy)||1,push=d<R?(R-d)*.5+60:30;
     z.x=clamp(z.x+dx/l*push,z.r,W-z.r);z.y=clamp(z.y+dy/l*push,z.r,H-z.r);z.stun=Math.max(z.stun,.8);
     hurtZ(z,(d<R?base:0)+shrapnel,false);});
-  for(const b of G.bosses)if(inCone(b.x,b.y,b.r)>=0)hurtBoss(b,(base+shrapnel)*.6);
+  for(const b of G.bosses)if(inCone(b.x,b.y,b.r)>=0)hurtBoss(b,base+shrapnel);
   G.coneFx={x:p.x,y:p.y,a:a0,half,R,t:.3,max:.3};G.shake=Math.max(G.shake,9);
+  if(G.evo.blast&&!echo)G.aftershock={t:.35,a:a0};
 }
+// Pile driver (Climber legs evolved): on a pile, the frame stomps: zombies around it are thrown back and the
+// pile underfoot is driven outward into a ring wall
+function pileDriver(){const p=G.p,R=150,dm=25*G.st.dmg;pushPile(p.x,p.y,70,4,1.5);ring(p.x,p.y,R,'#5aa0ff',.4);G.shake=Math.max(G.shake,8);particle(p.x,p.y,18,'#6c7c5c',220,.5,3);
+  near(p.x,p.y,R+20,z=>{const dx=z.x-p.x,dy=z.y-p.y,d=Math.hypot(dx,dy)||1;if(d<R+z.r){z.x=clamp(z.x+dx/d*55,z.r,W-z.r);z.y=clamp(z.y+dy/d*55,z.r,H-z.r);z.stun=Math.max(z.stun,.5);hurtZ(z,dm,false);}});
+  for(const b of G.bosses)if(d2(b.x,b.y,p.x,p.y)<(R+b.r)**2)hurtBoss(b,dm);}
 function explode(x,y,r,dmg){
   near(x,y,r+20,z=>{if(d2(z.x,z.y,x,y)<(r+z.r)**2)hurtZ(z,dmg,false);});
-  for(const b of G.bosses)if(d2(b.x,b.y,x,y)<(r+b.r)**2)hurtBoss(b,dmg*.6);
+  for(const b of G.bosses)if(d2(b.x,b.y,x,y)<(r+b.r)**2)hurtBoss(b,dmg);
   pushPile(x,y,r,7);scorch(x,y,r);ring(x,y,r,'#ff9a3c',.3);particle(x,y,16,'#ffb36b',220,.45,3);particle(x,y,8,'#6c7c5c',160,.6,3);
   G.shake=Math.max(G.shake,5);
 }
@@ -792,65 +978,140 @@ function droneStrike(){
   if(input.mouseT>-99&&!input.joy){fx=G.cam.x+(input.mx-vw/2);fy=G.cam.y+(input.my-vh/2);}
   else{fx=p.x+Math.cos(p.face)*240;fy=p.y+Math.sin(p.face)*240;}
   G.drones.forEach((d,i)=>{const a=Math.atan2(fy-d.y,fx-d.x)+rand(-.5,.5);
-    G.missiles.push({x:d.x,y:d.y-12,vx:Math.cos(a)*280,vy:Math.sin(a)*280,tx:fx+rand(-45,45),ty:fy+rand(-45,45),t:0,delay:0,from:d,r:60,dmg:40*G.st.strike});});
+    G.missiles.push({x:d.x,y:d.y-12,vx:Math.cos(a)*280,vy:Math.sin(a)*280,tx:fx+rand(-45,45),ty:fy+rand(-45,45),t:0,delay:0,from:d,r:85*G.st.strikeR,dmg:40*G.st.strike});});
   ring(clamp(fx,0,W),clamp(fy,0,H),36,'#ffd27a',.35);
 }
 function overclock(){
   G.overT=3;
   ring(G.p.x,G.p.y,60,'#ffd27a',.35);popText(G.p.x,G.p.y-26,'Overclock','#ffd27a');
 }
+// The scientist's gun: every drone fires at your cursor, like the other pilots' shots, so their fire converges on it.
+// Damage, fire rate and extra projectiles come from the general upgrades. No mouse = each drone auto-aims.
+const DRONE_RANGE=440,ARC_RANGE=110;
 function updateDrones(dt){
-  const p=G.p,st=G.st,n=G.drones.length,range=340*st.droneRange;
+  const p=G.p,st=G.st,n=G.drones.length;
   G.overT=Math.max(0,(G.overT||0)-dt);
-  // Drones fire at whatever is nearest your cursor (within 200 px of it and within the drone's range);
-  // if nothing qualifies they defend you by shooting the enemy nearest to themselves. No mouse = defend only.
-  const aimC=input.mouseT>-99&&!input.joy,cxw=aimC?G.cam.x+(input.mx-vw/2):0,cyw=aimC?G.cam.y+(input.my-vh/2):0,FOCUS=200;
+  const aimC=input.mouseT>-99&&!input.joy,cxw=aimC?G.cam.x+(input.mx-vw/2):0,cyw=aimC?G.cam.y+(input.my-vh/2):0;
   G.drones.forEach((d,di)=>{
     const a=G.t*1.5+di*TAU/n,tx=p.x+Math.cos(a)*58,ty=p.y+Math.sin(a)*58,k=Math.min(1,dt*7);
     d.x+=(tx-d.x)*k;d.y+=(ty-d.y)*k;
     d.t-=dt;
     if(d.t<=0){
-      let best=null,bd=range*range;
-      if(aimC){let bc=FOCUS*FOCUS;const pick=t=>{if(d2(t.x,t.y,d.x,d.y)>range*range)return;const dc=d2(t.x,t.y,cxw,cyw);if(dc<bc){bc=dc;best=t;}};
-        for(const z of G.zombies)if(!z.dead)pick(z);for(const b of G.bosses)pick(b);}
-      if(!best){for(const z of G.zombies){if(z.dead)continue;const dd=d2(z.x,z.y,d.x,d.y);if(dd<bd){bd=dd;best=z;}}
-        for(const b of G.bosses){const dd=d2(b.x,b.y,d.x,d.y);if(dd<bd){bd=dd;best=b;}}}
-      if(best){d.aim=Math.atan2(best.y-d.y,best.x-d.x);
-        G.bullets.push({x:d.x,y:d.y-12,vx:Math.cos(d.aim)*1100,vy:Math.sin(d.aim)*1100,life:range/1100,dmg:10*st.turretDmg*st.dmg,pierce:0,r:3,color:'#ffd27a',hit:[]});
-        d.t=(G.overT>0?.09:.22)/st.droneRate;}
+      let a0=null;
+      if(aimC)a0=d2(cxw,cyw,d.x,d.y)>30*30?Math.atan2(cyw-d.y,cxw-d.x):aimAngle();
+      else{let best=null,bd=DRONE_RANGE*DRONE_RANGE;for(const z of G.zombies){if(z.dead)continue;const dd=d2(z.x,z.y,d.x,d.y);if(dd<bd){bd=dd;best=z;}}
+        for(const b of G.bosses){const dd=d2(b.x,b.y,d.x,d.y);if(dd<bd){bd=dd;best=b;}}
+        if(best)a0=Math.atan2(best.y-d.y,best.x-d.x);}
+      if(a0!==null){d.aim=a0;const m=1+st.proj;
+        for(let i=0;i<m;i++){const aa=a0+(i-(m-1)/2)*.1+rand(-.03,.03);
+          G.bullets.push({x:d.x,y:d.y-12,vx:Math.cos(aa)*1100,vy:Math.sin(aa)*1100,life:DRONE_RANGE/1100,dmg:10*st.dmg,pierce:0,r:3,color:'#ffd27a',hit:[],arc:st.arc});}
+        d.t=(G.overT>0?.09:.22)/st.rate;}
     }
   });
+  // Mothership (Drone bay evolved): a heavy drone over you shells the thickest crowd within reach
+  if(G.evo.turret&&(G.motherT-=dt)<=0){G.motherT=2.5;let best=null,bn=0;
+    for(let k=0;k<14&&G.zombies.length;k++){const z=G.zombies[(Math.random()*G.zombies.length)|0];if(z.dead||d2(z.x,z.y,p.x,p.y)>520*520)continue;let n=0;near(z.x,z.y,90,()=>n++);if(n>bn){bn=n;best=z;}}
+    if(best)G.missiles.push({x:p.x,y:p.y-46,vx:0,vy:-240,tx:best.x,ty:best.y,t:0,delay:0,r:100*st.strikeR,dmg:60*st.strike,heavy:true});}
+}
+// Arc rounds: a drone shot that hits ricochets off toward the nearest zombie it hasn't hit yet, `b.arc` times.
+// It really flies there (turning electric blue, a fading bolt behind it), so a bounce can still miss a moving target.
+function bounceShot(b,from){
+  let best=null,bd=ARC_RANGE*ARC_RANGE,second=null,sd=bd;
+  near(from.x,from.y,ARC_RANGE,o=>{if(o===from||b.hit.includes(o))return;const dd=d2(o.x,o.y,from.x,from.y);if(dd<bd){second=best;sd=bd;bd=dd;best=o;}else if(dd<sd){sd=dd;second=o;}});
+  if(!best)return false;
+  const sp=Math.hypot(b.vx,b.vy),dx=best.x-from.x,dy=best.y-from.y,d=Math.hypot(dx,dy)||1;
+  b.x=b.bx=from.x;b.y=b.by=from.y;b.vx=dx/d*sp;b.vy=dy/d*sp;b.life=d/sp+.12;b.arc--;b.color='#bfe8ff';b.boltT=.22;
+  particle(from.x,from.y,6,'#bfe8ff',160,.22,2);ring(from.x,from.y,18,'#bfe8ff',.2);
+  // Storm rounds (Arc rounds evolved): a ricochet can fork, a second round going after the next-nearest zombie
+  if(G.evo.arc&&second&&Math.random()<.3){const ex=second.x-from.x,ey=second.y-from.y,e=Math.hypot(ex,ey)||1;
+    G.bullets.push({...b,hit:[...b.hit,best],vx:ex/e*sp,vy:ey/e*sp,life:e/sp+.12});}
+  return true;
 }
 
 /* ---------- XP & level up ---------- */
-function gainXp(v){G.xp+=v;while(G.xp>=G.xpNext){G.xp-=G.xpNext;G.level++;G.xpNext=Math.floor(8+G.level*7);G.pending++;}}
+// XP needed for the next level: grows with the square of your level, so late levels come slower
+// each level costs 30% more XP than the last: about 5 levels by 1:00, 14 by 5:00 and 20 by 10:00, each a big step.
+// Every level also makes you stronger by itself (LEVEL_DMG base damage, LEVEL_HP max HP and a small heal), on top of the card.
+const LEVEL_DMG=.06,LEVEL_HP=5;
+function xpFor(l){return Math.floor(XP_BASE*XP_GROW**l);}
+const XP_BASE=30,XP_GROW=1.3;
+function gainXp(v){G.xp+=v;while(G.xp>=G.xpNext){G.xp-=G.xpNext;G.level++;G.xpNext=xpFor(G.level);G.pending++;
+  const p=G.p;G.st.dmg+=LEVEL_DMG;p.maxHp+=LEVEL_HP;p.hp=Math.min(p.maxHp,p.hp+p.maxHp*.1);}}
+/* ---------- Card art ----------
+   One 48×48 line-art glyph per upgrade. Classes pick the ink: a = the card's own colour, b = bone, r = blood,
+   dk = the night; an f suffix fills instead of stroking. t / w / xw set thin, wide and extra-wide strokes,
+   ds dashes, o5 fades. */
+const ICONS=(()=>{
+  const P=(c,d)=>`<path class="${c}" d="${d}"/>`,C=(c,x,y,r)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const R=(c,x,y,w,h,rx=0)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+  const E=(c,x,y,rx,ry)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+  const rot=(a,s,x=24,y=24)=>`<g transform="rotate(${a} ${x} ${y})">${s}</g>`;
+  const at=(x,y,k,s,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${s}</g>`;
+  const f1=v=>+v.toFixed(1);
+  const spark=(x,y,r)=>{const q=r*.28;return`M${x} ${y-r}Q${f1(x+q)} ${f1(y-q)} ${x+r} ${y}Q${f1(x+q)} ${f1(y+q)} ${x} ${y+r}Q${f1(x-q)} ${f1(y+q)} ${x-r} ${y}Q${f1(x-q)} ${f1(y-q)} ${x} ${y-r}Z`;};
+  const zig=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
+  const droneS=c=>P('b','M-9 -9L9 9M9 -9L-9 9')+[[-11,-11],[11,-11],[-11,11],[11,11]].map(([x,y])=>C('b',x,y,5)+P(c+' t',`M${x-4} ${y}h8`)).join('')+R(c.replace(/^a$/,'af'),-5,-5,10,10,3)+C('dkf',0,0,2);
+  return{
+    dmg:P('bf','M18 23h12v19H18Z')+P('af','M18 23c0-9 3-15 6-18 3 3 6 9 6 18Z')+E('dkf',24,9.5,2,2.4)+P('dk t','M18 37h12M18 39.5h12')+P('a t','M11 8l3 3M37 8l-3 3M24 1v2'),
+    rate:P('b w','M6 14h32')+P('b','M15 14v9a9 9 0 0 0 18 0v-9')+P('a w','M25 14c0 6-1 9-4 11')+P('a t','M38 22h7M40 27h5M37 32h7'),
+    proj:P('b w','M6 12h26M6 21h26')+P('a w','M6 30h26')+P('b','M4 9v24')+P('a','M39 34v9M34.5 38.5h9')+C('bf',37,12,1.8)+C('bf',37,21,1.8),
+    speed:P('bf','M15 6h10v19l11 6c3 1.6 5 4 5 7v4H13V11Z')+P('dk t','M13 38h28')+P('a','M24 14c6 0 11-4 14-8-1 5-4 8-8 10 4 0 7-1 10-3-2 4-7 6-12 6')+P('a t','M2 24h8M4 31h7M2 38h8'),
+    hp:P('b t','M24 45C12 36 3 29 3 18.5a10.5 10.5 0 0 1 21-4 10.5 10.5 0 0 1 21 4C45 29 36 36 24 45Z')+P('rf','M24 40C14 33 7 27 7 19a8.5 8.5 0 0 1 17-3 8.5 8.5 0 0 1 17 3c0 8-7 14-17 21Z')+P('b w','M24 20v12M18 26h12'),
+    magnet:P('r xw','M13 24V14a11 11 0 0 1 22 0v10')+P('b xw','M13 21v6M35 21v6')+P('af','M24 33l5 5.5-5 5.5-5-5.5Z')+P('af','M11 37l3 3-3 3-3-3Z')+P('af','M37 37l3 3-3 3-3-3Z')+P('a t ds','M24 29v3M13 31v3M35 31v3'),
+    regen:rot(-40,R('bf',5,17,38,14,7)+R('a',17,17,14,14,1)+C('dkf',21,21,1)+C('dkf',27,21,1)+C('dkf',21,27,1)+C('dkf',27,27,1)+C('dkf',24,24,1))+P('rf','M38 3h3v3h3v3h-3v3h-3V9h-3V6h3Z'),
+    cd:P('af o5','M24 27V14A13 13 0 0 0 13 20.5Z')+C('b',24,27,15)+P('b','M20 6h8M24 6v6M37 13l3-3')+P('a w','M24 27V16')+C('bf',24,27,2.2)+P('a','M11 33a14 14 0 0 1 -1 -9M8 27l2.3-3.4 3 2.7'),
+    treads:rot(-14,R('b w',5,17,38,14,7)+C('b t',13,24,3.5)+C('b t',24,24,3.5)+C('b t',35,24,3.5)+P('b t','M12 14v-3M20 14v-3M28 14v-3M36 14v-3M12 34v3M20 34v3M28 34v3M36 34v3'))+P('a','M2 44c8-6 14-8 22-8s14 2 22 8'),
+    medkit:R('bf',6,14,36,27,3)+P('b','M18 14v-5h12v5')+P('rf','M21 19h6v6h6v6h-6v6h-6v-6h-6v-6h6Z'),
+    grit:R('bf',6,32,36,10,2)+P('dk t','M10 37h3M17 36h2M24 38h3M33 36h2')+P('a w','M8 27L36 15')+P('b','M36 15l6-2.5')+P('a t','M24 22l2-6M29 20l5-6M19 24l-1-5'),
+    hardened:P('bf','M24 4l16 5v12c0 11-7 18-16 23-9-5-16-12-16-23V9Z')+P('a','M24 10l10 3v8c0 7-4 12-10 16-6-4-10-9-10-16v-8Z')+C('dkf',14,13,1.3)+C('dkf',34,13,1.3)+C('dkf',24,40,1.3),
+    missiles:C('bf',7,24,3.5)+P('b t ds','M10 24L42 16M10 24L42 32')+P('a','M10 24L42 6M10 24L42 42')+P('a','M42 6A37 37 0 0 1 42 42')+P('a t','M33 4l5 3-1 5M33 44l5-3-1-5'),
+    blast:C('bf',6,24,3.5)+P('a','M16.4 18A12 12 0 0 1 16.4 30M25 13A22 22 0 0 1 25 35')+P('a ds','M35.4 7A34 34 0 0 1 35.4 41')+P('a w','M38 24h7')+P('a','M41 20l4 4-4 4'),
+    legs:P('b','M3 44h12l6-9h9l6-11h9')+R('bf',10,4,14,9,2)+P('a w','M17 13l9 9-4 12')+P('a w','M19 36h9')+C('b',26,22,2.5)+P('b t','M40 18V8M36 12l4-4 4 4'),
+    beamw:P('af o5','M18 13L45 4V44L18 35Z')+P('a','M18 13L45 4M18 35L45 44')+P('a w','M2 24h12')+E('b',16,24,4,13)+P('b t','M41 13v-4M41 35v4'),
+    beamd:R('af o5',3,31,42,9,4.5)+P('a w','M5 35.5h38')+P('b','M15 4h18M15 25h18M17 4c0 6 14 6 14 10.5S17 19 17 25M31 4c0 6-14 6-14 10.5S31 19 31 25')+P('af','M20 7h8l-4 4.5Z M19.5 24l4.5-5 4.5 5Z'),
+    mana:P('bf','M28 4A20 20 0 1 0 44 33A16 16 0 1 1 28 4Z')+P('af',spark(33,20,7))+P('af',spark(42,8,3))+C('dkf',15,24,1.5),
+    perch:P('b','M2 44L19 14h10L46 44')+C('af',24,9,4.5)+P('a','M31 18l9 13')+P('a','M40 25v6h-6')+C('b',42,40,3)+C('b',9,40,3),
+    leap:P('a ds','M7 39Q20 0 37 35')+C('bf',7,40,3)+C('b',38,39,5.5)+P('b t','M38 30v-3M38 48v-3M29 39h-3M47 39h-3')+P('a t','M30 10l3-4M35 13l4-3'),
+    smoke:P('bf o5','M18 22a8 8 0 0 1 14 -5 6 6 0 0 1 9 5 5 5 0 0 1 -1 10H20a5 5 0 0 1 -2 -10Z')+P('bf','M9 37a7 7 0 0 1 3-13 10 10 0 0 1 18-3 7 7 0 0 1 8 8 5 5 0 0 1 0 10H12a5 5 0 0 1 -3 -2Z')+P('a','M8 44h28'),
+    turret:at(21,27,.75,droneS('a'))+P('a w','M40 3v11M34.5 8.5h11'),
+    reach:rot(40,P('bf','M20 13h8v21h-8Z')+P('af','M20 13c0-5 2-8 4-11 2 3 4 6 4 11Z')+P('b','M20 27l-5 7v3l5-3M28 27l5 7v3l-5-3')+P('a','M22 37l2 7 2-7')+P('dk t','M20 18h8')),
+    arc:P('bf','M4 20h9c5 0 8 2 9 4-1 2-4 4-9 4H4Z')+P('a',zig([[24,22],[28,16],[26,15],[31,10]]))+P('a',zig([[24,26],[31,29],[29,32],[36,33]]))+C('b',34,8,3.5)+C('b',40,35,3.5)+P('a t',zig([[37,11],[42,17],[40,19],[42,30]])),
+  };
+})();
+const iconSvg=k=>`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]||''}</svg>`;
 let luChoices=[];
 function openLevelUp(){
   state='level';G.pending--;
   const pool=Object.keys(UPG).filter(k=>{const u=UPG[k];return !u.rep&&(!u.cls||u.cls===G.cls)&&(G.picks[k]||0)<u.max;});
   const cls=pool.filter(k=>UPG[k].cls),gen=pool.filter(k=>!UPG[k].cls);
   luChoices=[];const take=(arr)=>{if(!arr.length)return;const i=(Math.random()*arr.length)|0;luChoices.push(arr.splice(i,1)[0]);};
-  if(cls.length&&Math.random()<.75)take(cls);
-  while(luChoices.length<3&&(cls.length||gen.length)){take(Math.random()<.35&&cls.length?cls:gen.length?gen:cls);}
+  if(cls.length&&Math.random()<.6)take(cls);
+  while(luChoices.length<3&&(cls.length||gen.length)){take(Math.random()<.3&&cls.length?cls:gen.length?gen:cls);}
   // once the finite upgrades run dry, repeatable ones fill the remaining slots so level-ups never stall
   const reps=Object.keys(UPG).filter(k=>UPG[k].rep);
   while(luChoices.length<3&&reps.length)take(reps);
-  $('luTitle').textContent='Level '+G.level;
+  $('luTitle').textContent='Level '+G.level+' · +'+Math.round(LEVEL_DMG*100)+'% damage, +'+LEVEL_HP+' max HP';
   const box=$('luCards');box.innerHTML='';
-  luChoices.forEach((k,i)=>{const u=UPG[k];const b=document.createElement('button');b.className='card';b.id='lu'+i;
+  luChoices.forEach((k,i)=>{const u=UPG[k],had=G.picks[k]||0,evolves=u.evo&&had+1===u.max;
+    const b=document.createElement('button');b.className='card lu'+(evolves?' evo':'');b.id='lu'+i;
     b.style.setProperty('--c',u.cls?G.c.color:'#f2c14e');
-    b.innerHTML=`<span class="num">${i+1} · ${u.cls?'Pilot skill':'General'} · ${u.rep?'repeatable':(G.picks[k]||0)+'/'+u.max}</span><span class="nm"></span><p></p>`;
-    b.querySelector('.nm').textContent=u.n;b.querySelector('p').textContent=u.d;b.onclick=()=>pickUpgrade(i);box.append(b);});
+    b.innerHTML=`<span class="art">${iconSvg(k)}</span><span class="num">${i+1} · ${u.cls?'Pilot skill':'General'} · ${u.rep?'repeatable':had+'/'+u.max}</span><span class="nm"></span><p></p>`;
+    b.querySelector('.nm').textContent=evolves?u.n+' → '+u.evo.n:u.n;
+    b.querySelector('p').textContent=evolves?`${u.d}. Evolves: ${u.evo.d}.`:u.evo?`${u.d}. At ${u.max}/${u.max}: ${u.evo.n}.`:u.d;
+    b.onclick=()=>pickUpgrade(i);box.append(b);});
   $('levelup').hidden=false;
 }
-function pickUpgrade(i){const k=luChoices[i];if(!k||state!=='level')return;UPG[k].f(G.st,G.p);G.picks[k]=(G.picks[k]||0)+1;$('levelup').hidden=true;state='play';}
+function pickUpgrade(i){const k=luChoices[i];if(!k||state!=='level')return;applyUpgrade(k);$('levelup').hidden=true;state='play';}
+// take one level of an upgrade; a pilot skill that reaches its max evolves
+function applyUpgrade(k){const u=UPG[k];u.f(G.st,G.p);G.picks[k]=(G.picks[k]||0)+1;
+  if(u.evo&&G.picks[k]>=u.max&&!G.evo[k]){G.evo[k]=1;if(k==='leap')G.p.leapMax=2;banner('Evolved: '+u.evo.n,u.evo.d);ring(G.p.x,G.p.y,90,G.c.color,.6);}}
 
 /* ---------- Main update ---------- */
 function update(dt){
   G.t+=dt;
   buildGrid();
   spawnTick(dt);
-  if(G.t>=G.nextBoss){const k=G.bossIdx;if(k%2)spawnBoss('con');else spawnBoss('jug',Math.min(4,1+k/2));G.nextBoss+=120;}
+  if(G.t>=G.nextBoss){const k=G.bossIdx;if(k===4)spawnBoss('wake');else if(k%2)spawnBoss('con');else spawnBoss('jug',Math.min(4,1+k/2));G.nextBoss+=120;}
   updatePlayer(dt);if(state!=='play')return;
   const p=G.p;
 
@@ -860,45 +1121,59 @@ function update(dt){
 
   // zombies
   for(const s of G.smokes)s.t-=dt;G.smokes=G.smokes.filter(s=>s.t>0);
+  // Howlers rally every zombie near them
+  for(const z of G.zombies)if(z.elite==='howler'&&!z.dead&&!(z.rise>0))near(z.x,z.y,HOWL_R,o=>{if(d2(o.x,o.y,z.x,z.y)<HOWL_R*HOWL_R)o.rally=Math.max(o.rally||0,.25);});
+  let zi=0;const sepPar=(G.frame=(G.frame||0)+1)&1;
+  // zombies far off screen move in steps of FAR_STEP frames: unseen and out of reach, a third of the cost
   for(const z of G.zombies){
-    if(z.dead)continue;z.flash-=dt;
+    if(z.dead)continue;
+    const far=d2(z.x,z.y,p.x,p.y)>FAR_R*FAR_R;if(far&&(zi+G.frame)%FAR_STEP){zi++;continue;}const zdt=far?dt*FAR_STEP:dt;z.flash-=zdt;if(z.rally>0)z.rally-=zdt;
     if(z.forming)continue;
-    if(z.stun>0){z.stun-=dt;continue;}
+    if(z.rise>0){z.rise-=zdt;continue;}
+    if(z.stun>0){z.stun-=zdt;continue;}
     let dx,dy;
     for(const s of G.smokes)if(d2(z.x,z.y,s.x,s.y)<s.r*s.r&&z.conf<.4){z.conf=.6;z.cang=Math.random()*TAU;}
-    if(z.conf>0){z.conf-=dt;dx=Math.cos(z.cang);dy=Math.sin(z.cang);if(Math.random()<.02)z.cang+=rand(-1,1);}
-    else{dx=p.x-z.x;dy=p.y-z.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+    if(z.conf>0){z.conf-=zdt;
+      // Infighting (Thick smoke evolved): a zombie lost in the smoke mauls whatever it bumps into
+      if(G.evo.smoke)near(z.x,z.y,z.r+14,o=>{if(o!==z&&d2(o.x,o.y,z.x,z.y)<(z.r+o.r+4)**2)hurtZ(o,z.dps*zdt*1.5,false);});
+      dx=Math.cos(z.cang);dy=Math.sin(z.cang);if(Math.random()<.02)z.cang+=rand(-1,1);}
+    else{dx=p.x-z.x;dy=p.y-z.y;const l=Math.sqrt(dx*dx+dy*dy)||1;dx/=l;dy/=l;
       // spitters hang back and lob fast acid; piles 2+ high block it like any enemy shot
-      if(z.type==='spitter'){z.shot-=dt;
+      if(z.type==='spitter'){z.shot-=zdt;
         if(z.shot<=0&&l<520){z.shot=rand(3,4);const a=Math.atan2(p.y-z.y,p.x-z.x)+rand(-.06,.06);
-          G.eb.push({x:z.x,y:z.y,vx:Math.cos(a)*400,vy:Math.sin(a)*400,life:2.1,dmg:10,c:'#c8dc4a'});}
-        if(l<230){const tx=-dy,ty=dx;dx=tx*.7-dx*.3;dy=ty*.7-dy*.3;}}}
+          G.eb.push({x:z.x,y:z.y,vx:Math.cos(a)*400,vy:Math.sin(a)*400,life:2.1,dmg:10,c:'#c8dc4a',src:'spitter acid'});}
+        if(l<(z.hold||230)){const tx=-dy,ty=dx;dx=tx*.7-dx*.3;dy=ty*.7-dy*.3;}}}
     // climbing: a little slower on top of a pile, much slower while scaling a pile's edge.
     // Brutes are clumsy climbers, runners scramble up fast.
     const h=pileAt(z.x,z.y),ahead=pileAt(z.x+dx*(z.r+6),z.y+dy*(z.r+6)),climb=Math.max(0,ahead-h);
-    z.climb=(z.climb||0)+(climb-(z.climb||0))*Math.min(1,dt*8);
-    const k=z.type==='brute'?1.5:z.type==='runner'?.7:1;
-    const sp=z.sp/(1+.08*h*k+.5*climb*k);
-    z.x+=dx*sp*dt;z.y+=dy*sp*dt;
-    z.elev=(z.elev||0)+(h-(z.elev||0))*Math.min(1,dt*5);
-    // separation
-    near(z.x,z.y,z.r+18,o=>{if(o===z)return;const ddx=z.x-o.x,ddy=z.y-o.y,rr=z.r+o.r;const dd=ddx*ddx+ddy*ddy;if(dd>0&&dd<rr*rr){const d=Math.sqrt(dd),push=(rr-d)*.5;z.x+=ddx/d*push;z.y+=ddy/d*push;}});
+    z.climb+=(climb-z.climb)*Math.min(1,zdt*8);
+    const k=z.elite==='burrower'?0:z.type==='brute'?1.5:z.type==='runner'?.7:1;
+    const sp=z.sp/(1+.08*h*k+.5*climb*k)*(z.rally>0?RALLY:1);
+    z.x+=dx*sp*zdt;z.y+=dy*sp*zdt;
+    // burrowers dig straight through piles, throwing the bodies to either side
+    if(z.elite==='burrower'&&h+ahead>.3&&plowPile(z.x+dx*z.r,z.y+dy*z.r,Math.atan2(dy,dx),z.r+4)>.3&&Math.random()<.3)
+      G.fx.push({x:z.x,y:z.y,vx:-dy*rand(-160,160),vy:dx*rand(-160,160),life:.4,max:.4,color:'#7d6a52',size:3});
+    z.elev+=(h-z.elev)*Math.min(1,zdt*5);
+    // separation: half the horde each frame, alternating, and at most SEP_MAX shoves per zombie, so a packed
+    // crowd of thousands stays cheap
+    if(((zi++)&1)===sepPar)separate(z);
     z.x=clamp(z.x,z.r,W-z.r);z.y=clamp(z.y,z.r,H-z.r);
     // contact
     if(d2(z.x,z.y,p.x,p.y)<(z.r+p.r)**2){
-      damageP(z.dps*dt);
+      damageP(z.dps*zdt,z.elite?ELITES[z.elite].n:z.type==='risen'?'golem':z.type);
       if(p.dash<=0&&p.leap<=0){const ddx=p.x-z.x,ddy=p.y-z.y,d=Math.hypot(ddx,ddy)||1;const push=(z.r+p.r-d)*.25;z.x-=ddx/d*push;z.y-=ddy/d*push;}
     }
   }
 
   // bullets
   for(const b of G.bullets){
+    if(b.boltT>0)b.boltT-=dt;
     // sub-step fast shots (~10px per step) so they can't skip over small zombies between frames
     const steps=Math.max(1,Math.ceil(Math.hypot(b.vx,b.vy)*dt/10)),sdt=dt/steps;
     for(let s=0;s<steps&&b.life>0;s++){
     b.x+=b.vx*sdt;b.y+=b.vy*sdt;b.life-=sdt;if(b.life<=0)break;
-    near(b.x,b.y,30,z=>{if(b.life<=0||b.hit.includes(z))return;if(d2(z.x,z.y,b.x,b.y)<(z.r+b.r)**2){hurtZ(z,hgDmg(b,z),false);b.hit.push(z);if(b.pierce--<=0)b.life=0;}});
-    if(b.life>0)for(const bo of G.bosses)if(d2(bo.x,bo.y,b.x,b.y)<(bo.r+b.r)**2){hurtBoss(bo,hgDmg(b,bo));b.life=0;break;}
+    near(b.x,b.y,30,z=>{if(b.life<=0||b.hit.includes(z))return;if(d2(z.x,z.y,b.x,b.y)<(z.r+b.r)**2){hurtZ(z,hgDmg(b,z),false);b.hit.push(z);if(b.arc&&bounceShot(b,z))return;if(b.pierce--<=0)b.life=0;}});
+    if(b.life>0)for(const bo of G.bosses)if(bo!==b.lastBoss&&d2(bo.x,bo.y,b.x,b.y)<(bo.r+b.r)**2){hurtBoss(bo,hgDmg(b,bo));b.lastBoss=bo;if(!(b.arc&&bounceShot(b,bo)))b.life=0;break;}
     }
   }
   G.bullets=G.bullets.filter(b=>b.life>0);
@@ -909,7 +1184,9 @@ function update(dt){
     m.t+=dt;const dx=m.tx-m.x,dy=m.ty-m.y,d=Math.hypot(dx,dy)||1,sp=300+m.t*900;
     m.vx+=(dx/d*sp-m.vx)*Math.min(1,dt*5);m.vy+=(dy/d*sp-m.vy)*Math.min(1,dt*5);m.x+=m.vx*dt;m.y+=m.vy*dt;
     if(Math.random()<.6)G.fx.push({x:m.x,y:m.y,vx:rand(-20,20),vy:rand(-20,20),life:.35,max:.35,color:'#9aa',size:3});
-    if(d<16||m.t>1.8){m.done=true;explode(m.x,m.y,(m.r||72)*G.st.blast,(m.dmg||46)*G.st.dmg);}
+    if(d<16||m.t>1.8){m.done=true;const r=(m.r||72)*G.st.blast,dm=(m.dmg||46)*G.st.dmg;explode(m.x,m.y,r,dm);
+      // Cluster munitions (Warheads evolved): four bomblets scatter round the blast
+      if(G.evo.reach&&(m.from||m.heavy))for(let k=0;k<4;k++){const a=k*TAU/4+rand(-.4,.4);explode(clamp(m.x+Math.cos(a)*r*.9,1,W-1),clamp(m.y+Math.sin(a)*r*.9,1,H-1),r*.45,dm*.5);}}
   }
   G.missiles=G.missiles.filter(m=>!m.done);
 
@@ -917,8 +1194,10 @@ function update(dt){
   if(G.beam){const bm=G.beam;bm.t-=dt;
     const ax=p.x,ay=p.y,ux=Math.cos(bm.ang),uy=Math.sin(bm.ang),hw=bm.w/2;
     const segD=(x,y)=>{const t=clamp((x-ax)*ux+(y-ay)*uy,0,bm.len);const px=ax+ux*t,py=ay+uy*t;return Math.hypot(x-px,y-py);};
-    for(const z of G.zombies)if(!z.dead&&segD(z.x,z.y)<hw+z.r)hurtZ(z,150*dt*G.st.dmg,false);
-    for(const b of G.bosses)if(segD(b.x,b.y)<hw+b.r)hurtBoss(b,90*dt*G.st.dmg);
+    // a cast carries a fixed amount of damage: Long cast stretches it over more time instead of adding to it
+    const bdmg=150/G.st.beamDur*dt*G.st.dmg;
+    for(const z of G.zombies)if(!z.dead&&segD(z.x,z.y)<hw+z.r){hurtZ(z,bdmg,false);if(z.dead&&G.evo.mana)p.cdA=Math.max(0,p.cdA-.15);}
+    for(const b of G.bosses)if(segD(b.x,b.y)<hw+b.r)hurtBoss(b,bdmg);
     // the beam erases enemy shots it touches
     for(const e of G.eb)if(e.life>0&&segD(e.x,e.y)<hw+6){e.life=0;particle(e.x,e.y,3,'#ffe066',120,.25,2);}
     const ex=ax+ux*bm.len,ey=ay+uy*bm.len;
@@ -930,15 +1209,23 @@ function update(dt){
         const side=((px-ax)*-uy+(py-ay)*ux)>=0?1:-1,along=clamp((px-ax)*ux+(py-ay)*uy,0,bm.len),off=hw+rand(CELL*.3,CELL*3);
         pile[ci(clamp(ax+ux*along-uy*side*off,1,W-1),clamp(ay+uy*along+ux*side*off,1,H-1))]+=t;}}
     if(vap>0){pileDirty=true;G.vaporized=(G.vaporized||0)+vap;}
-    if(bm.t<=0)G.beam=null;
+    if(bm.t<=0){
+      // Supernova (lens evolved): the whole lane explodes; Burning lane (Long cast evolved): it keeps burning
+      if(G.evo.beamw)for(let k=1;k<=6;k++)explode(ax+ux*bm.len*k/7,ay+uy*bm.len*k/7,hw+50,40*G.st.dmg);
+      if(G.evo.beamd)G.lanes.push({ax,ay,ux,uy,len:bm.len,hw,t:4,max:4});
+      G.beam=null;}
   }
+  for(const ln of G.lanes){ln.t-=dt;const dm=45*G.st.dmg*dt,sd=(x,y)=>{const t=clamp((x-ln.ax)*ln.ux+(y-ln.ay)*ln.uy,0,ln.len);return Math.hypot(x-ln.ax-ln.ux*t,y-ln.ay-ln.uy*t);};
+    for(const z of G.zombies)if(!z.dead&&sd(z.x,z.y)<ln.hw+z.r)hurtZ(z,dm,false);
+    for(const b of G.bosses)if(sd(b.x,b.y)<ln.hw+b.r)hurtBoss(b,dm);}
+  if(G.lanes.length)G.lanes=G.lanes.filter(l=>l.t>0);
 
   // enemy bullets
   for(const e of G.eb){e.x+=e.vx*dt;e.y+=e.vy*dt;e.life-=dt;
     if(e.x<0||e.y<0||e.x>W||e.y>H){e.life=0;continue;}
     // piles block shots, except right where they were fired (the Conductor casts standing on a pile)
     e.age=(e.age||0)+dt;const i=ci(e.x,e.y);if(e.age>.3&&pile[i]>=2){e.life=0;particle(e.x,e.y,4,'#a66cff',80,.25,2);continue;}
-    if(d2(e.x,e.y,p.x,p.y)<(p.r+6)**2&&p.inv<=0&&p.dash<=0&&p.leap<=0){damageP(e.dmg||12);p.inv=.25;e.life=0;}}
+    if(d2(e.x,e.y,p.x,p.y)<(p.r+6)**2&&p.inv<=0&&p.dash<=0&&p.leap<=0){damageP(e.dmg||12,e.src||'Conductor bullet');p.inv=.25;e.life=0;}}
   G.eb=G.eb.filter(e=>e.life>0);
 
   updateBosses(dt);
@@ -976,9 +1263,12 @@ function render(now){
   if(vx1>vx0&&vy1>vy0){
     ctx.drawImage(groundCv,vx0,vy0,vx1-vx0,vy1-vy0,vx0,vy0,vx1-vx0,vy1-vy0);
     if(pileDirty)scanPiles();flushPiles(4);
-    ctx.drawImage(pileCv,vx0,vy0,vx1-vx0,vy1-vy0,vx0,vy0,vx1-vx0,vy1-vy0);
+    const py0=Math.max(-PILE_PAD,vy0-PILE_PAD);ctx.drawImage(pileCv,vx0,py0+PILE_PAD,vx1-vx0,vy1-py0,vx0,py0,vx1-vx0,vy1-py0);
   }
   // smoke
+  for(const ln of G.lanes){const f=Math.min(1,ln.t),fl=.8+.2*Math.sin(G.t*20);ctx.lineCap='butt';
+    ctx.strokeStyle=`rgba(255,120,40,${.22*f*fl})`;ctx.lineWidth=ln.hw*2;ctx.beginPath();ctx.moveTo(ln.ax,ln.ay);ctx.lineTo(ln.ax+ln.ux*ln.len,ln.ay+ln.uy*ln.len);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,210,120,${.35*f*fl})`;ctx.lineWidth=Math.max(2,ln.hw*.3);ctx.stroke();}
   for(const s of G.smokes){ctx.fillStyle=`rgba(140,145,155,${.28*Math.min(1,s.t)})`;for(let k=0;k<6;k++){const a=k/6*TAU+G.t*.3;ctx.beginPath();ctx.arc(s.x+Math.cos(a)*s.r*.45,s.y+Math.sin(a)*s.r*.45,s.r*.5,0,TAU);ctx.fill();}}
   // conductor marks
   for(const b of G.bosses)if(b.marks)for(const m of b.marks){const k=1-m.t/2.3;ctx.strokeStyle=`rgba(166,108,255,${.4+.5*k})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(m.x,m.y,38,0,TAU);ctx.stroke();
@@ -986,21 +1276,34 @@ function render(now){
   // gems
   for(const g of G.gems){const s=g.v>=5?5:3.5;ctx.fillStyle=g.v>=5?'#ffd76e':'#f2c14e';ctx.beginPath();ctx.moveTo(g.x,g.y-s);ctx.lineTo(g.x+s,g.y);ctx.lineTo(g.x,g.y+s);ctx.lineTo(g.x-s,g.y);ctx.fill();}
   // zombies (y-sorted)
-  const zs=G.zombies.slice().sort((a,b)=>a.y-b.y);
+  let zs=G.zombies.filter(z=>!(z.x<vx0-30||z.x>vx1+30||z.y<vy0-30||z.y>vy1+130)).sort((a,b)=>a.y-b.y);
+  // In a packed crowd most zombies hide behind the ones in front: each OCC_CELL patch of ground shows at most its
+  // OCC_MAX front-most ordinary zombies (elites, golems and stunned ones always show), so drawing stays bounded.
+  if(zs.length>OCC_MAX*((vx1-vx0)*(vy1-vy0))/(OCC_CELL*OCC_CELL)*.25){
+    const cols=Math.ceil((vx1-vx0+60)/OCC_CELL)+1,rows=Math.ceil((vy1-vy0+160)/OCC_CELL)+1;
+    if(occ.length<cols*rows)occ=new Uint8Array(cols*rows);else occ.fill(0,0,cols*rows);
+    const keep=new Array(zs.length);let n=0;
+    for(let i=zs.length-1;i>=0;i--){const z=zs[i];
+      const c=((z.y-z.elev*3-vy0+30)/OCC_CELL|0)*cols+((z.x-vx0+30)/OCC_CELL|0);
+      if(z.elite||z.type!=='walker'&&z.type!=='runner'||z.stun>0||occ[c]++<OCC_MAX)keep[n++]=z;}
+    zs=keep.slice(0,n).reverse();}
+  // every shadow in one fill, then each zombie stamped from its sprite
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();for(const z of zs){ctx.moveTo(z.x+z.r,z.y+z.r*.5);ctx.ellipse(z.x,z.y+z.r*.5,z.r,z.r*.5,0,0,TAU);}ctx.fill();
   for(const z of zs){
-    if(z.x<vx0-30||z.x>vx1+30||z.y<vy0-30||z.y>vy1+30)continue;
-    const cl=z.climb||0,e=-liftPx(z.elev||0)+(cl>.3?Math.sin(G.t*18+z.x)*1.5:0),y=z.y+e;
-    ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(z.x,z.y+z.r*.5,z.r,z.r*.5,0,0,TAU);ctx.fill();
-    const a=Math.atan2(p.y-z.y,p.x-z.x),al=cl>.3?1.35:.9;
-    ctx.strokeStyle=z.flash>0?'#fff':z.color;ctx.lineWidth=Math.max(2,z.r*.35);ctx.lineCap='round';
-    ctx.beginPath();for(const s of[-.5,.5]){const bx=z.x+Math.cos(a+s*1.6)*z.r*.7,by=y+Math.sin(a+s*1.6)*z.r*.7;ctx.moveTo(bx,by);ctx.lineTo(bx+Math.cos(a)*z.r*al,by+Math.sin(a)*z.r*al-(cl>.3?3:0));}ctx.stroke();
-    ctx.fillStyle=z.flash>0?'#fff':z.color;ctx.beginPath();ctx.arc(z.x,y,z.r,0,TAU);ctx.fill();
-    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(z.x-Math.cos(a)*z.r*.25,y-Math.sin(a)*z.r*.25,z.r*.7,0,TAU);ctx.fill();
+    const cl=z.climb,e=-liftPx(z.elev)+(cl>.3?Math.sin(G.t*18+z.x)*1.5:0),y=z.y+e;
+    if(z.elite==='howler'){ctx.strokeStyle='rgba(242,160,60,.16)';ctx.lineWidth=2;ctx.setLineDash([5,9]);ctx.beginPath();ctx.arc(z.x,y,HOWL_R,G.t*.5,G.t*.5+TAU);ctx.stroke();ctx.setLineDash([]);}
+    const spr=zSprite(z.flash>0?'#fff':z.color,z.flash>0?'#fff':z.rally>0?'#f2a03c':z.color,Math.round(z.r),cl>.3,Math.round(Math.atan2(p.y-z.y,p.x-z.x)/TAU*ZANG));
+    ctx.drawImage(atlasCv,spr.sx,spr.sy,spr.sw,spr.sw,z.x-spr.pad,y-spr.pad,spr.pad*2,spr.pad*2);
+    if(z.elite){ctx.strokeStyle='#f2c14e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(z.x,y,z.r+3,0,TAU);ctx.stroke();
+      if(z.elite==='bloater'){ctx.fillStyle=`rgba(184,220,106,${.25+.15*Math.sin(G.t*6+z.x)})`;ctx.beginPath();ctx.arc(z.x,y,z.r*(1.08+.05*Math.sin(G.t*6+z.x)),0,TAU);ctx.fill();}}
     if(z.type==='risen'){ctx.strokeStyle='#d9b3ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(z.x,y,z.r+3,0,TAU);ctx.stroke();
       if(z.forming){ctx.fillStyle=`rgba(166,108,255,${.18+.12*Math.sin(G.t*8)})`;ctx.beginPath();ctx.arc(z.x,y,z.r+10,0,TAU);ctx.fill();}}
     if(z.stun>0){ctx.fillStyle='#fff';ctx.font='10px sans-serif';ctx.fillText('✦',z.x-4,y-z.r-3);}
   }
   // drones (float above the ground; shadow shows where they are)
+  if(G.evo.turret){const x=p.x,y=p.y-46;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,p.y+6,14,5,0,0,TAU);ctx.fill();
+    ctx.fillStyle='#2e2a1e';ctx.beginPath();ctx.ellipse(x,y,17,9,0,0,TAU);ctx.fill();ctx.strokeStyle='#ffd27a';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=G.motherT<.4?'#ff9a3c':'#a8d84e';ctx.beginPath();ctx.arc(x,y,3.5,0,TAU);ctx.fill();}
   for(const d of G.drones){
     const y=d.y-12,col=G.overT>0?'#fff3b0':'#ffd27a';
     ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(d.x,d.y+4,8,3.5,0,0,TAU);ctx.fill();
@@ -1030,7 +1333,10 @@ function render(now){
   // player
   drawPlayer();
   // bullets
-  for(const b of G.bullets){ctx.strokeStyle=b.color;ctx.lineWidth=b.r;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.stroke();}
+  // arc-round bolts: a fading line from each bounce to the round
+  for(const b of G.bullets)if(b.boltT>0){const pts=[[b.bx,b.by]];for(let q=1;q<4;q++){const t=q/4;pts.push([b.bx+(b.x-b.bx)*t+rand(-6,6),b.by+(b.y-b.by)*t+rand(-6,6)]);}pts.push([b.x,b.y]);
+    for(const[w,c]of[[6,`rgba(120,190,255,${b.boltT*1.4})`],[2,`rgba(235,248,255,${b.boltT*4})`]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();}}
+  for(const b of G.bullets){ctx.strokeStyle=b.color;ctx.lineWidth=b.boltT!==undefined?b.r+2:b.r;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.stroke();}
   for(const m of G.missiles){if(m.delay>0)continue;ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(m.x,m.y,3.5,0,TAU);ctx.fill();}
   for(const e of G.eb){ctx.fillStyle=e.c||'#a66cff';ctx.beginPath();ctx.arc(e.x,e.y,6,0,TAU);ctx.fill();ctx.fillStyle='#f1e4ff';ctx.beginPath();ctx.arc(e.x,e.y,2.5,0,TAU);ctx.fill();}
   // fx
@@ -1047,6 +1353,28 @@ function render(now){
   // joystick
   if(input.joy){ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(input.joy.ox,input.joy.oy,50,0,TAU);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(input.joy.ox+input.x*50,input.joy.oy+input.y*50,20,0,TAU);ctx.fill();}
 }
+// Zombie sprites: each look (body and arm colour, size, arms raised to climb or not) at ZANG facing angles is drawn
+// once into a shared atlas and stamped from then on, so a horde of thousands costs one drawImage per zombie, all from
+// one texture. The atlas is packed in shelves and simply wiped when it fills (sprites redraw on demand).
+const OCC_CELL=24,OCC_MAX=2;let occ=new Uint8Array(0);
+const ZANG=16,ATLAS=2048,zSprites=new Map(),atlasCv=document.createElement('canvas');atlasCv.width=atlasCv.height=ATLAS;
+const actx=atlasCv.getContext('2d');let shelfX=0,shelfY=0,shelfH=0,atlasDpr=0;
+function zSprite(body,arms,r,climbing,ai){
+  ai=((ai%ZANG)+ZANG)%ZANG;
+  if(atlasDpr!==dpr){atlasDpr=dpr;zSprites.clear();actx.clearRect(0,0,ATLAS,ATLAS);shelfX=shelfY=shelfH=0;}
+  const key=body+arms+r+(climbing?'c':'w')+ai;let sp=zSprites.get(key);if(sp)return sp;
+  const pad=Math.ceil(r*2.4)+4,px=Math.ceil(pad*2*dpr);
+  if(shelfX+px>ATLAS){shelfX=0;shelfY+=shelfH;shelfH=0;}
+  if(shelfY+px>ATLAS){zSprites.clear();actx.clearRect(0,0,ATLAS,ATLAS);shelfX=shelfY=shelfH=0;}
+  sp={sx:shelfX,sy:shelfY,sw:px,pad};shelfX+=px;shelfH=Math.max(shelfH,px);
+  const g=actx;g.save();g.translate(sp.sx,sp.sy);g.scale(dpr,dpr);g.translate(pad,pad);
+  const a=ai/ZANG*TAU,al=climbing?1.35:.9;
+  g.strokeStyle=arms;g.lineWidth=Math.max(2,r*.35);g.lineCap='round';g.beginPath();
+  for(const s of[-.5,.5]){const bx=Math.cos(a+s*1.6)*r*.7,by=Math.sin(a+s*1.6)*r*.7;g.moveTo(bx,by);g.lineTo(bx+Math.cos(a)*r*al,by+Math.sin(a)*r*al-(climbing?3:0));}g.stroke();
+  g.fillStyle=body;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();
+  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.arc(-Math.cos(a)*r*.25,-Math.sin(a)*r*.25,r*.7,0,TAU);g.fill();
+  g.restore();zSprites.set(key,sp);return sp;
+}
 function drawBoss(b){
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(b.x,b.y+b.r*.6,b.r*1.1,b.r*.5,0,0,TAU);ctx.fill();
   if(b.type==='jug'){
@@ -1058,6 +1386,28 @@ function drawBoss(b){
     ctx.fillStyle='#d4553a';ctx.fillRect(b.r*.55,-b.r*.45,b.r*.5,b.r*.9);
     ctx.restore();
     if(b.state==='stun'){ctx.fillStyle='#f2c14e';ctx.font='700 14px "Chakra Petch",sans-serif';ctx.textAlign='center';ctx.fillText('✦ ✦ ✦',b.x,b.y-b.r-10);ctx.textAlign='left';}
+  } else if(b.type==='wake'){
+    if(b.state==='toll'&&b.plan){const k=1-b.t/(b.enraged?1.7:2.5),pul=.5+.5*Math.sin(G.t*14);
+      // every pile about to stand up glows; rings spread from the bell
+      ctx.fillStyle=`rgba(166,108,255,${.15+.25*pul})`;for(const c of b.plan){ctx.beginPath();ctx.arc(c.x,c.y,5+Math.min(10,c.k*2),0,TAU);ctx.fill();}
+      ctx.strokeStyle=`rgba(217,179,255,${.6*(1-k)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(b.x,b.y,b.r+k*380,0,TAU);ctx.stroke();}
+    const sw=b.state==='toll'?Math.sin(G.t*12)*.5:Math.sin(G.t*2)*.12;
+    ctx.fillStyle=b.flash>0?'#fff':'#262a36';ctx.beginPath();ctx.moveTo(b.x,b.y-b.r*1.1);ctx.lineTo(b.x+b.r*.95,b.y+b.r);ctx.lineTo(b.x-b.r*.95,b.y+b.r);ctx.closePath();ctx.fill();
+    ctx.fillStyle=b.flash>0?'#fff':'#d8d2c4';ctx.beginPath();ctx.arc(b.x,b.y-b.r*.55,b.r*.3,0,TAU);ctx.fill();
+    ctx.save();ctx.translate(b.x+b.r*.7,b.y-b.r*.9);ctx.rotate(sw);
+    ctx.strokeStyle='#6b5a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(0,0);ctx.stroke();
+    ctx.fillStyle=b.flash>0?'#fff':'#b08d57';ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(6,0);ctx.lineTo(13,20);ctx.lineTo(-13,20);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#5d4a2c';ctx.beginPath();ctx.arc(0,22,3.5,0,TAU);ctx.fill();ctx.restore();
+  } else if(b.type==='lord'){
+    if(b.state==='cry'){const k=1-b.t/.9;ctx.strokeStyle=`rgba(242,160,60,${.25+.6*k})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(b.x,b.y,b.r+k*(LORD_CRY_R-b.r),0,TAU);ctx.stroke();}
+    const a=Math.atan2(G.p.y-b.y,G.p.x-b.x);
+    ctx.strokeStyle=b.flash>0?'#fff':'#5f4a30';ctx.lineWidth=b.r*.42;ctx.lineCap='round';ctx.beginPath();
+    for(const s of[-.5,.5]){const bx=b.x+Math.cos(a+s*1.6)*b.r*.75,by=b.y+Math.sin(a+s*1.6)*b.r*.75;ctx.moveTo(bx,by);ctx.lineTo(bx+Math.cos(a)*b.r*1.05,by+Math.sin(a)*b.r*1.05);}ctx.stroke();
+    ctx.fillStyle=b.flash>0?'#fff':'#6b5233';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(b.x-Math.cos(a)*b.r*.25,b.y-Math.sin(a)*b.r*.25,b.r*.7,0,TAU);ctx.fill();
+    // a crown of bone spikes
+    ctx.fillStyle=b.flash>0?'#fff':'#e9e4d8';ctx.beginPath();for(let i=0;i<14;i++){const r=i%2?b.r*.32:b.r*.6,q=i/14*TAU;ctx.lineTo(b.x+Math.cos(q)*r,b.y+Math.sin(q)*r);}ctx.closePath();ctx.fill();
+    ctx.fillStyle='#f2a03c';ctx.beginPath();ctx.arc(b.x,b.y,b.r*.2,0,TAU);ctx.fill();
   } else {
     if(b.state==='ritual'&&b.target){const t=b.target,pul=.5+.5*Math.sin(G.t*6);ctx.strokeStyle=`rgba(166,108,255,${.5+.4*pul})`;ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(t.x,t.y,64,G.t,G.t+TAU);ctx.stroke();ctx.setLineDash([]);
       if(b.golem&&!b.golem.dead){ctx.strokeStyle=`rgba(217,179,255,${.35+.3*pul})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.golem.x,b.golem.y);ctx.stroke();}}
@@ -1118,7 +1468,9 @@ function updateHud(dt){
   setW('hpFill',clamp(p.hp/p.maxHp,0,1));setT('hpTxt',Math.ceil(Math.max(0,p.hp))+' / '+p.maxHp+' HP');
   setW('xpFill',clamp(G.xp/G.xpNext,0,1));setT('lvTxt','LV '+G.level);
   const m=(G.t/60)|0,s=(G.t%60)|0;setT('clock',m+':'+String(s).padStart(2,'0'));setT('kills',G.kills+' kills');
+  {const nw=nextWaveInfo(),left=Math.ceil(G.nextWave-G.t);setT('nextWave',nw&&left<=15?nw+' in '+left+'s':'');}
   setW('cdA',clamp(1-Math.max(0,p.cdA)/cdAFor(),0,1));setW('cdB',clamp(1-Math.max(0,p.cdB)/(c.cdB*G.st.cdMul),0,1));
+  if(G.cls==='ninja'&&p.leapMax>1)setT('nA','Shadow leap ×'+p.leaps);
   if(G.cls==='witch'){setW('cdB',p.blinks>=p.blinkMax?1:clamp(1-Math.max(0,p.cdB)/(c.cdB*G.st.cdMul),0,1));setT('nB','Comet blink ×'+p.blinks);}
   const bs=G.bosses,b=bs[0];$('bossWrap').hidden=!b;if(b){let hp=0,mx=0;for(const o of bs){hp+=Math.max(0,o.hp);mx+=o.maxHp;}
     const many=bs.length>1;setT('bossName',many?(bs.every(o=>o.type==='jug')?'Juggernaut stampede ×'+bs.length:'Bosses ×'+bs.length):b.name+(b.state==='stun'?' · stunned (2× damage)':b.enraged?' · enraged':''));setW('bossFill',clamp(hp/mx,0,1));}
@@ -1143,20 +1495,20 @@ function setupConductorTrial(level){
     const pool=Object.keys(UPG).filter(k=>{const u=UPG[k];return !u.rep&&(!u.cls||u.cls===cls)&&(G.picks[k]||0)<u.max;});
     const reps=Object.keys(UPG).filter(k=>UPG[k].rep);
     const k=pool.length?pool[(Math.random()*pool.length)|0]:reps[(Math.random()*reps.length)|0];
-    UPG[k].f(st,p);G.picks[k]=(G.picks[k]||0)+1;
+    applyUpgrade(k);
   }
-  p.hp=p.maxHp;G.level=level;G.xpNext=Math.floor(8+level*7);G.xp=0;
+  p.hp=p.maxHp;G.level=level;G.xpNext=xpFor(level);G.xp=0;
   for(let c=0;c<60;c++){const cx=100+Math.random()*1800,cy=100+Math.random()*1800,n=40+Math.random()*120;
     for(let k=0;k<n;k++)pile[ci(cx+(Math.random()-.5)*160,cy+(Math.random()-.5)*160)]+=1;}
   pileDirty=true;
-  G.t=237;G.bossIdx=1;G.nextBoss=240;G.nextHorde=265;G.trial={level,start:240};
+  G.t=237;G.bossIdx=1;G.nextBoss=240;G.nextWave=240+STAGES[2][0].at;G.trial={level,start:240};
   banner('Conductor trial',`Level ${level} · random build (P to see it) · the Conductor arrives in 3 seconds`);
 }
 $('modeSel').addEventListener('change',()=>{$('trialOpts').hidden=$('modeSel').value!=='con';});
 /* ---------- Game over / pause ---------- */
 function gameOver(){endRun(false);}
 function endRun(cleared){
-  state='over';$('overTitle').textContent=cleared?'Trial cleared':'Buried';
+  state='over';$('overTitle').textContent=cleared?(G.trial?'Trial cleared':'Laid to rest'):'Buried';
   const m=(G.t/60)|0,s=(G.t%60)|0;
   const extra=G.cls==='eng'?[['Drones',G.drones.length]]:G.cls==='witch'?[['Corpses shoved',Math.floor(G.vaporized||0)]]:G.cls==='ninja'?[['Highest perch',G.maxPile.toFixed(1)]]:[];
   let rows=[['Survived',m+':'+String(s).padStart(2,'0')],['Kills',G.kills],['Level',G.level],['Bosses',G.bossKills],...extra];
@@ -1197,6 +1549,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Digit1')spawnBoss('jug');
   if(e.code==='Digit2')spawnBoss('con');
   if(e.code==='Digit3')spawnBoss('jug',2);
+  if(e.code==='Digit4')spawnBoss('wake');
 });
 addEventListener('keyup',e=>{keys.delete(e.code);recomputeMove();if(e.code==='Space'||e.key===' ')input.A=false;if(e.code.startsWith('Shift')||e.key==='Shift')input.B=false;});
 // Held-key safety: if the page misses a key release (focus jumps to a menu, another window or app chrome),

@@ -1,0 +1,7 @@
+# CPU PyTorch is enough: the game simulation, not the network, is the bottleneck.
+# Install with:  uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.9
+stable-baselines3>=2.4
+gymnasium>=1.0
+numpy
+tensorboard
