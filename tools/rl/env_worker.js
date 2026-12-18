@@ -35,8 +35,8 @@ const D = loadGame({seed: 1});
 D.runScript(path.join(__dirname, '..', 'playtest', 'bot.js'));
 
 const UPG_KEYS = Object.keys(D.UPG).sort();
-const STAT_KEYS = ['dmg', 'rate', 'proj', 'speedMul', 'pickup', 'regen', 'cdMul', 'coneW', 'blast', 'beamW', 'beamDur',
-  'beamCd', 'perch', 'leap', 'smoke', 'droneCount', 'arc', 'strike'];
+const STAT_KEYS = ['dmg', 'rate', 'proj', 'speedMul', 'pickup', 'regen', 'cdMul', 'coneW', 'blast', 'mslR', 'mslDmg',
+  'mslCd', 'perch', 'leap', 'smoke', 'droneCount', 'arc', 'strike'];
 let STAT_BASE = null;
 
 let cfg = DEFAULT_CFG, cls = 'mecha', prev = null, brain = null;
@@ -92,8 +92,8 @@ function buildObs() {
   put('hp', p.hp / p.maxHp); put('max hp', p.maxHp / 200); put('x', p.x / D.W); put('y', p.y / D.H);
   put('speed mult', p.lastMult); put('pile here', D.pileAt(p.x, p.y) / 10); put('perched', p.perched ? 1 : 0);
   put('cd A', p.cdA / Math.max(.1, cdA)); put('cd B', p.cdB / Math.max(.1, cdB)); put('cd A len', cdA / 10);
-  put('blinks', (p.blinks || 0) / 2); put('charging', p.charging ? 1 : 0); put('charge', p.charge || 0);
-  put('beam', G.beam ? G.beam.t / G.beam.max : 0); put('leaping', p.leap > 0 ? 1 : 0); put('dashing', p.dash > 0 ? 1 : 0);
+  put('blinks', (p.blinks || 0) / 2);
+  put('missile', G.spells.length ? 1 - G.spells[0].t / G.spells[0].max : 0); put('in the air', Math.min(1, G.fly.length / 300)); put('leaping', p.leap > 0 ? 1 : 0); put('dashing', p.dash > 0 ? 1 : 0);
   put('invulnerable', p.inv > 0 ? 1 : 0); put('overclock', (G.overT || 0) > 0 ? 1 : 0);
   put('drones', (G.drones ? G.drones.length : 0) / 5); put('smoke', G.smokes.length ? 1 : 0);
   put('zombies', G.zombies.length / 700); put('golems', D.golemCount ? D.golemCount() / 3 : 0);

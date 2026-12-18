@@ -1,0 +1,100 @@
+{
+ "walker": {
+  "src": "tools/art/work/raw/walker_b_0.png",
+  "px": 96,
+  "rotate": 90
+ },
+ "runner": {
+  "src": "tools/art/work/raw/runner_b_1.png",
+  "px": 84,
+  "rotate": 45
+ },
+ "brute": {
+  "src": "tools/art/work/raw/brute_b_2.png",
+  "px": 128,
+  "rotate": 90
+ },
+ "spitter": {
+  "src": "tools/art/work/raw/spitter_2.png",
+  "px": 96
+ },
+ "corpse0": {
+  "src": "tools/art/work/raw/corpse0_b_2.png",
+  "px": 80
+ },
+ "corpse1": {
+  "src": "tools/art/work/raw/corpse1_b_1.png",
+  "px": 80
+ },
+ "corpse2": {
+  "src": "tools/art/work/raw/corpse2_b_2.png",
+  "px": 80
+ },
+ "mech": {
+  "src": "tools/art/work/raw/mech_1.png",
+  "px": 128
+ },
+ "witch": {
+  "src": "tools/art/work/raw/witch_0.png",
+  "px": 112
+ },
+ "ninja": {
+  "src": "tools/art/work/raw/ninja_3.png",
+  "px": 96
+ },
+ "scientist": {
+  "src": "tools/art/work/raw/scientist_1.png",
+  "px": 96
+ },
+ "juggernaut": {
+  "src": "tools/art/work/raw/juggernaut_b_1.png",
+  "px": 256,
+  "rotate": 90
+ },
+ "conductor": {
+  "src": "tools/art/work/raw/conductor_1.png",
+  "px": 192
+ },
+ "wake": {
+  "src": "tools/art/work/raw/wake_c_4.png",
+  "px": 256,
+  "rotate": -90
+ },
+ "lord": {
+  "src": "tools/art/work/raw/lord_0.png",
+  "px": 224
+ },
+ "gib_arm": {
+  "src": "tools/art/work/raw/gib_arm_0.png",
+  "px": 36
+ },
+ "gib_leg": {
+  "src": "tools/art/work/raw/gib_leg_1.png",
+  "px": 36
+ },
+ "gib_head": {
+  "src": "tools/art/work/raw/gib_head_0.png",
+  "px": 30
+ },
+ "gib_ribs": {
+  "src": "tools/art/work/raw/gib_ribs_0.png",
+  "px": 34
+ },
+ "missile": {
+  "src": "tools/art/work/missile_src.webp",
+  "crop": [
+   310,
+   140,
+   840,
+   1280
+  ],
+  "rotate": 200,
+  "px": 120
+ },
+ "ground": {
+  "src": "tools/art/work/raw/ground_1.png",
+  "px": 512,
+  "sat": 0.6,
+  "bright": 0.42
+ }
+}

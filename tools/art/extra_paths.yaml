@@ -1,0 +1,4 @@
+reforge:
+  base_path: /mnt/14TBD/models/reforge/stable-diffusion-webui-reForge/models
+  checkpoints: Stable-diffusion
+  controlnet: ControlNet

@@ -39,7 +39,7 @@ Touch screens get a virtual joystick and A/B buttons.
 | Pilot | Relationship to piles | A | B |
 |---|---|---|---|
 | Kaiden (mecha) | Bogged down by piles; clears ground | Shockwave cannon: hurls bodies out of a cone, shrapnel damage | Boost ram: plows a channel |
-| Stella Nox (witch) | Carves lanes | Starfall beam (hold): shoves bodies aside, erases shots; cooldown shrinks with level | Comet blink (2 charges): blink mid-beam to cut a second channel |
+| Stella Nox (witch) | Makes craters | Magic missile: called down on the cursor, it blasts zombies, erases shots and throws every body out to a rim; cooldown shrinks with level | Comet blink (2 charges): blink away, bursting the spot she leaves |
 | Kagero (ninja) | Wants high ground: bonus damage to anything lower | Shadow leap: lands like a missile, heaping a ring of perches | Smoke bomb |
 | Dr. Hoshino (scientist) | Drones fly over everything; no gun, the drones fire at the cursor and take all gun upgrades. Arc rounds ricochet a shot on to more zombies | Drone strike: every drone fires a missile at the cursor; Warheads widen the blasts | Overclock |
 
@@ -95,7 +95,7 @@ Pilot skills run to 6/6, and the sixth level evolves the skill:
 | Pilot | Skill → evolution |
 |---|---|
 | Kaiden | Wide bore → **Full circle** (the shockwave fires all round) · Thermobaric → **Aftershock** (a second shockwave follows) · Climber legs → **Pile driver** (on a pile, stomps throw zombies back and drive the pile out into a ring wall) |
-| Stella | Supernova lens → **Supernova** (the beam's lane explodes when it ends) · Long cast → **Burning lane** (the lane burns for 4s) · Star eater → **Starfeed** (beam kills cut its cooldown) |
+| Stella | Big payload → **Supernova** (thrown bodies hurt zombies where they land) · Hot load → **Burning crater** (the crater burns for 4s) · Star eater → **Starfeed** (missile kills cut its cooldown) |
 | Kagero | High ground → **Vantage** (perched kunai pierce two more) · Crane step → **Crane dance** (two leap charges) · Thick smoke → **Infighting** (zombies in smoke maul each other) |
 | Hoshino | Drone bay → **Mothership** (a heavy drone shells the thickest crowd) · Warheads → **Cluster munitions** (strike missiles scatter bomblets) · Arc rounds → **Storm rounds** (ricochets can fork) |
 

@@ -27,7 +27,7 @@ OUT = HERE / "dw-test.html"
 EXPOSE = [
     "update", "newGame", "pickUpgrade", "spawnBoss", "pileAt", "cdAFor", "makeZ", "addCorpse",
     "pushPile", "plowPile", "settlePiles", "scanPiles", "flushPiles", "invalidatePiles",
-    "shockCone", "golemCount", "releaseAll",
+    "shockCone", "golemCount", "releaseAll", "castMissile", "throwBody", "gibs",
 ]
 GETTERS = {"G": "G", "state": "state", "pile": "pile", "keys": "[...keys]"}
 PLAIN = ["input", "CLASSES", "UPG"]

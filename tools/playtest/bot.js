@@ -6,7 +6,6 @@ function cellH(x,y){return D.pileAt(x,y);}
 // The bot's input for one frame: kite the threat field, aim at the nearest enemy (or a boss within 550 px),
 // and use the pilot's abilities. `m` collects a few counters. Also used by the RL environment as a baseline.
 function makeBrain(cls,m){
-  let charging=0;
   return function think(dt){
     const G=D.G,p=G.p,inp=D.input;
     // threat field
@@ -42,9 +41,8 @@ function makeBrain(cls,m){
       if(p.cdA<=0&&near>8)inp.pA=true;
       if(p.cdB<=0&&(close>10||p.wading||p.blockedT>0)){inp.pB=true;}
     } else if(cls==='witch'){
-      if(charging>0){charging-=dt;inp.A=charging>0;}
-      else if(p.cdA<=0&&near>10&&close<8){charging=1.15;inp.A=true;m.beams++;}
-      else inp.A=false;
+      // Magic missile onto the target (the nearest enemy, or a boss in range) once a crowd has gathered
+      if(p.cdA<=0&&(near>8||G.bosses.length)&&tg){inp.pA=true;m.casts++;}
       if(!window.__noBlink&&(p.blinks===undefined?p.cdB<=0:p.blinks>0)&&close>8){inp.pB=true;m.blinks++;inp.mx=innerWidth/2+inp.x*200;inp.my=innerHeight/2+inp.y*200;}
     } else if(cls==='ninja'){
       if(p.cdA<=0&&(close>6||(p.hp<p.maxHp*.5&&close>2))){inp.pA=true;
@@ -70,7 +68,7 @@ function runOne(cls,maxT,onDone){
   const m={cls,t:0,kills:0,level:1,bossKills:0,cause:'timeout',minHp:1e9,
     contactDmg:0,bulletDmg:0,bossDmg:0,maxZ:0,stepsStuck:0,wadeT:0,perchT:0,
     pileSamples:0,pileSum:0,maxPileNear:0,drones:0,dronesLost:0,firstBossT:null,bossAliveT:0,
-    levelTimes:[],picks:{}, slowSum:0, slowN:0, castT:0, castDmg:0, beamKills:0, beams:0, blinks:0, dmgTotal:0, lvlAtDeath:0, cdAtDeath:0, hpPicks:0};
+    levelTimes:[],picks:{}, slowSum:0, slowN:0, castT:0, castDmg:0, castKills:0, casts:0, blinks:0, dmgTotal:0, lvlAtDeath:0, cdAtDeath:0, hpPicks:0};
   const think=makeBrain(cls,m);
   let lastHp=D.G.p.hp,prevDrones=0,lastPos=null,stillT=0;
   function step(){
@@ -81,11 +79,11 @@ function runOne(cls,maxT,onDone){
     if(D.state!=='play')return;
     G.cam.x=p.x;G.cam.y=p.y;
     think(dt);
-    const casting=!!(p.charging||G.beam),k0=G.kills,hp0=p.hp;
+    const casting=!!(G.spells&&G.spells.length),k0=G.kills,hp0=p.hp,sp0=G.spells?G.spells.length:0;
     D.update(dt);
     if(window.__stepHook)window.__stepHook(D.G);
     if(cls==='eng')prevDrones=G.drones.length;
-    {const G3=D.G;const lost=Math.max(0,hp0-G3.p.hp);m.dmgTotal+=lost;if(casting){m.castT+=dt;m.castDmg+=lost;}if(G3.beam)m.beamKills+=G3.kills-k0;m.lvlAtDeath=G3.level;if(D.cdAFor)m.cdAtDeath=+D.cdAFor().toFixed(2);}
+    {const G3=D.G;const lost=Math.max(0,hp0-G3.p.hp);m.dmgTotal+=lost;if(casting){m.castT+=dt;m.castDmg+=lost;}if(G3.spells&&G3.spells.length<sp0)m.castKills+=G3.kills-k0;m.lvlAtDeath=G3.level;if(D.cdAFor)m.cdAtDeath=+D.cdAFor().toFixed(2);}
     // metrics
     const G2=D.G;if(!G2)return;
     const hpNow=G2.p.hp;if(hpNow<lastHp-0.001){const dmg=lastHp-hpNow;

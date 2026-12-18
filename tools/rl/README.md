@@ -94,14 +94,14 @@ It decides 15 times a second (every 4 frames).
 **Observation**
 - An egocentric 24×24 grid of 50 px cells around the pilot, with channels for zombies, zombie health, spitters,
   pile height, enemy shots now and 0.25 s ahead, bosses, XP gems, and outside the arena.
-- A vector with the pilot's state: health, cooldowns, charges, beam, leap, dash, overclock, drones, and every
+- A vector with the pilot's state: health, cooldowns, charges, missile, bodies in the air, leap, dash, overclock, drones, and every
   upgrade stat.
 - Up to four bosses: position, health, rage, type and state.
 - A coarse 10×10 map of the whole arena, the upgrades owned, and the three cards on offer during a level-up.
 
 **Action**
 - Move in one of 8 directions or stand still.
-- Aim at one of 16 angles × 3 distances (100, 260 and 480 px). Shots, beam, leap target and drone strikes all
+- Aim at one of 16 angles × 3 distances (100, 260 and 480 px). Shots, magic missiles, leap target and drone strikes all
   use the cursor.
 - Hold or press A.
 - Press B.

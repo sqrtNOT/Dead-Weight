@@ -2,7 +2,7 @@
 window.__dmgRuns=[];let cur=null;
 window.__dmgLog=(tag,v,G)=>{
   if(!cur||cur.G!==G){cur={G,cls:G.cls,lvl:G.level,events:[],bySrc:{},byState:{},total:0};__dmgRuns.push(cur);}
-  const p=G.p,st=G.cls==='witch'?(G.beam?'firing beam':p.charging?'charging':'free'):'free';
+  const p=G.p,st=G.cls==='witch'?(G.spells.length?'missile in the air':'free'):'free';
   const blink=G.cls==='witch'?(p.blinks>0?'blink ready':'no blink'):'';
   cur.events.push({t:G.t,tag,v,st,blink,hp:p.hp});cur.total+=v;
   cur.bySrc[tag]=(cur.bySrc[tag]||0)+v;cur.byState[st]=(cur.byState[st]||0)+v;

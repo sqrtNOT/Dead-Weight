@@ -13,3 +13,6 @@ runs/
 
 # Claude Code local config and worktrees
 .claude/
+
+# art pipeline working files (raw generations, guides)
+tools/art/work/
