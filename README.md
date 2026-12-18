@@ -2,7 +2,7 @@
 
 A browser bullet heaven where every zombie you kill stays on the field. Corpses pile up into terrain that slows
 movement, blocks enemy shots, and gets carved into lanes, craters and perches by your abilities. Four pilots
-each treat the piles differently, and two bosses are built around them.
+each treat the piles differently, and all three bosses are built around them.
 
 The whole game is one self-contained file, `dead-weight.html`: no build step and no dependencies beyond two
 Google Fonts.
